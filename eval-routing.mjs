@@ -96,7 +96,8 @@ async function routingCase(c) {
     '--output-format', 'json', '--no-session-persistence', '--setting-sources', '', '--strict-mcp-config'], { cwd: os.tmpdir() });
   let picked = null, reason = '', cost = 0, raw = '';
   try {
-    const j = JSON.parse(r.out);
+    let j = JSON.parse(r.out);
+    if (Array.isArray(j)) j = j.find((e) => e.type === 'result') || {}; // CLI emits an event array in some modes
     raw = j.result || '';
     cost = j.total_cost_usd || 0;
     const m = raw.match(/\{[\s\S]*\}/);

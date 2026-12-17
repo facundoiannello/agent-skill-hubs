@@ -1,0 +1,548 @@
+{
+  "label": "after",
+  "host": "mac-dev",
+  "takenAt": "2026-12-17T22:04:12.409Z",
+  "dirs": {
+    "agents": {
+      "dir": "~/.agents/skills",
+      "exists": true,
+      "entries": 43,
+      "realDirs": 41,
+      "symlinks": 2,
+      "danglingSymlinks": [],
+      "skills": 42,
+      "modelVisible": 29,
+      "zeroToken": [
+        "ask-emil",
+        "break-ui",
+        "git-guardrails-claude-code",
+        "implement",
+        "plannotator-compound",
+        "review-animations",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "ui-research",
+        "wayfinder"
+      ],
+      "nestedContainers": {
+        "superpowers": 14
+      },
+      "nestedModelVisible": 14,
+      "invalidFrontmatter": [],
+      "names": [
+        "accessibility",
+        "agent-browser",
+        "aiforui",
+        "ask-emil",
+        "board",
+        "break-ui",
+        "codebase-design",
+        "computer-use",
+        "d3-visualization",
+        "deploy-to-vercel",
+        "domain-modeling",
+        "find-skills",
+        "git-guardrails-claude-code",
+        "graphviz",
+        "grilling",
+        "impeccable",
+        "implement",
+        "improve",
+        "nextjs-react",
+        "orca-cli",
+        "orca-computer-use",
+        "orchestration",
+        "plannotator-compound",
+        "plannotator-setup-goal",
+        "por-board",
+        "pr-lens",
+        "prototype",
+        "remotion-best-practices",
+        "resolving-merge-conflicts",
+        "review-animations",
+        "rex",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "shadcn",
+        "supabase-postgres-best-practices",
+        "superpowers",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "ui-research",
+        "visual-explainer",
+        "wayfinder",
+        "writing-guidelines"
+      ]
+    },
+    "claude": {
+      "dir": "~/.claude/skills",
+      "exists": true,
+      "entries": 46,
+      "realDirs": 6,
+      "symlinks": 40,
+      "danglingSymlinks": [],
+      "skills": 45,
+      "modelVisible": 31,
+      "zeroToken": [
+        "ask-emil",
+        "break-ui",
+        "git-guardrails-claude-code",
+        "implement",
+        "plannotator-compound",
+        "plannotator-visual-explainer",
+        "review-animations",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "ui-research",
+        "wayfinder"
+      ],
+      "nestedContainers": {
+        "synced": 43
+      },
+      "nestedModelVisible": 43,
+      "invalidFrontmatter": [],
+      "names": [
+        "accessibility",
+        "agent-browser",
+        "aiforui",
+        "ask-emil",
+        "board",
+        "break-ui",
+        "codebase-design",
+        "d3-visualization",
+        "deploy-to-vercel",
+        "developing-in-lightdash",
+        "domain-modeling",
+        "find-skills",
+        "git-guardrails-claude-code",
+        "graphviz",
+        "grilling",
+        "impeccable",
+        "implement",
+        "improve",
+        "nextjs-react",
+        "orca-cli",
+        "orca-computer-use",
+        "orchestration",
+        "plannotator-annotate",
+        "plannotator-compound",
+        "plannotator-last",
+        "plannotator-review",
+        "plannotator-setup-goal",
+        "plannotator-visual-explainer",
+        "por-board",
+        "pr-lens",
+        "prototype",
+        "remotion-best-practices",
+        "resolving-merge-conflicts",
+        "review-animations",
+        "rex",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "shadcn",
+        "supabase-postgres-best-practices",
+        "synced",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "ui-research",
+        "wayfinder",
+        "writing-guidelines"
+      ]
+    },
+    "antigravity": {
+      "dir": "~/.gemini/antigravity/skills",
+      "exists": true,
+      "entries": 0,
+      "realDirs": 0,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": []
+    },
+    "codex": {
+      "dir": "~/.codex/skills",
+      "exists": true,
+      "entries": 15,
+      "realDirs": 15,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 13,
+      "modelVisible": 13,
+      "zeroToken": [],
+      "nestedContainers": {
+        ".system": 7,
+        "codex-primary-runtime": 0
+      },
+      "nestedModelVisible": 7,
+      "invalidFrontmatter": [],
+      "names": [
+        ".system",
+        "codex-primary-runtime",
+        "developing-in-lightdash",
+        "documentation-writer",
+        "excalidraw-diagram-generator",
+        "frontend-skill",
+        "magicpath",
+        "plannotator-annotate",
+        "plannotator-last",
+        "plannotator-review",
+        "react-components",
+        "security-best-practices",
+        "security-ownership-map",
+        "ui-skills",
+        "vercel-deploy"
+      ]
+    }
+  },
+  "claudePlugins": [
+    {
+      "configDir": "~/.claude",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    },
+    {
+      "configDir": "~/Library/Application Support/orca/claude-profiles/0ab9d126-e689-45af-851a-7cea4e0925ee/home",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    },
+    {
+      "configDir": "~/Library/Application Support/orca/claude-profiles/8d7f628d-d772-4817-abd8-6ffdded24eae/home",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    },
+    {
+      "configDir": "~/Library/Application Support/orca/claude-profiles/96422da1-aa16-41e3-b040-bd64b500c705/home",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    },
+    {
+      "configDir": "~/Library/Application Support/orca/claude-profiles/bed9dc26-87a3-4343-9574-69658a6cf88b/home",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    },
+    {
+      "configDir": "~/Library/Application Support/orca/claude-profiles/ca102392-ea20-49e9-9e99-217e3233b96e/home",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    },
+    {
+      "configDir": "~/Library/Application Support/orca/claude-profiles/f531fc77-ceca-4514-b33b-ba7b5c88b829/home",
+      "enabledPlugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "pluginSkills": [
+        {
+          "id": "superpowers@claude-plugins-official",
+          "version": "7.0.2",
+          "skills": 15,
+          "modelVisible": 15
+        },
+        {
+          "id": "i-have-adhd@i-have-adhd",
+          "version": "72c33eee81ea",
+          "skills": 1,
+          "modelVisible": 1
+        }
+      ]
+    }
+  ],
+  "modelVisible": {
+    "canonicalStore_agentsSkills": 29,
+    "claudeCode_userSkills": 31,
+    "claudeCode_pluginSkills": 16,
+    "claudeCode_syncedCloudSkills_untouched": 15,
+    "claudeCode_effectiveTotal": 62,
+    "codex_total": 63,
+    "antigravity_total": 43
+  },
+  "probe": {
+    "codex": {
+      "modelVisibleSkills": 68,
+      "names": [
+        "imagegen",
+        "openai-docs",
+        "skill-creator",
+        "skill-installer",
+        "accessibility",
+        "agent-browser",
+        "aiforui",
+        "board",
+        "codebase-design",
+        "d3-visualization",
+        "deploy-to-vercel",
+        "developing-in-lightdash",
+        "documentation-writer",
+        "documents:documents",
+        "domain-modeling",
+        "excalidraw-diagram-generator",
+        "find-skills",
+        "frontend-skill",
+        "graphviz",
+        "grilling",
+        "impeccable",
+        "implement",
+        "improve",
+        "magicpath",
+        "nextjs-react",
+        "orca-cli",
+        "orca-computer-use",
+        "orchestration",
+        "pdf:pdf",
+        "plannotator-compound",
+        "plannotator-setup-goal",
+        "por-board",
+        "pr-lens",
+        "prototype",
+        "react:components",
+        "remotion-best-practices",
+        "resolving-merge-conflicts",
+        "rex",
+        "security-best-practices",
+        "security-ownership-map",
+        "setup-matt-pocock-skills",
+        "shadcn",
+        "spreadsheets:excel-live-control",
+        "supabase-postgres-best-practices",
+        "superpowers:brainstorming",
+        "superpowers:dispatching-parallel-agents",
+        "superpowers:executing-plans",
+        "superpowers:finishing-a-development-branch",
+        "superpowers:receiving-code-review",
+        "superpowers:requesting-code-review",
+        "superpowers:subagent-driven-development",
+        "superpowers:systematic-debugging",
+        "superpowers:test-driven-development",
+        "superpowers:using-git-worktrees",
+        "superpowers:using-superpowers",
+        "superpowers:verification-before-completion",
+        "superpowers:writing-plans",
+        "superpowers:writing-skills",
+        "template-creator:template-creator",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "ui-skills",
+        "vercel-deploy",
+        "visual-explainer:visual-explainer",
+        "visualize:visualize",
+        "wayfinder",
+        "writing-guidelines"
+      ]
+    },
+    "claude": {
+      "invocableSkills": 96,
+      "plugins": [
+        "superpowers@claude-plugins-official",
+        "i-have-adhd@i-have-adhd"
+      ],
+      "names": [
+        "accessibility",
+        "agent-browser",
+        "aiforui",
+        "ask-emil",
+        "board",
+        "break-ui",
+        "codebase-design",
+        "d3-visualization",
+        "deploy-to-vercel",
+        "developing-in-lightdash",
+        "domain-modeling",
+        "find-skills",
+        "git-guardrails-claude-code",
+        "graphviz",
+        "grilling",
+        "impeccable",
+        "implement",
+        "improve",
+        "nextjs-react",
+        "orca-cli",
+        "orca-computer-use",
+        "orchestration",
+        "plannotator-annotate",
+        "plannotator-compound",
+        "plannotator-last",
+        "plannotator-review",
+        "plannotator-setup-goal",
+        "plannotator-visual-explainer",
+        "por-board",
+        "pr-lens",
+        "prototype",
+        "remotion-best-practices",
+        "resolving-merge-conflicts",
+        "review-animations",
+        "rex",
+        "setup-matt-pocock-skills",
+        "setup-pre-commit",
+        "supabase-postgres-best-practices",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "ui-research",
+        "wayfinder",
+        "writing-guidelines",
+        "deep-research",
+        "superpowers:brainstorming",
+        "superpowers:diagnosing-superpowers",
+        "superpowers:dispatching-parallel-agents",
+        "superpowers:executing-plans",
+        "superpowers:finishing-a-development-branch",
+        "superpowers:receiving-code-review",
+        "superpowers:requesting-code-review",
+        "superpowers:subagent-driven-development",
+        "superpowers:systematic-debugging",
+        "superpowers:test-driven-development",
+        "superpowers:using-git-worktrees",
+        "superpowers:using-superpowers",
+        "superpowers:verification-before-completion",
+        "superpowers:writing-plans",
+        "superpowers:writing-skills",
+        "i-have-adhd:i-have-adhd",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "eval-builder",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "anthropic-skills:android-widget-builder",
+        "anthropic-skills:built-in-browser",
+        "anthropic-skills:chrome-browser",
+        "anthropic-skills:computer-use",
+        "anthropic-skills:deep-research",
+        "anthropic-skills:docs",
+        "anthropic-skills:docx",
+        "anthropic-skills:google-workspace",
+        "anthropic-skills:import-memory",
+        "anthropic-skills:iphone-widget-builder",
+        "anthropic-skills:morning",
+        "anthropic-skills:pdf",
+        "anthropic-skills:pptx",
+        "anthropic-skills:skill-creator",
+        "anthropic-skills:xlsx"
+      ]
+    }
+  }
+}

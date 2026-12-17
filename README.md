@@ -65,3 +65,7 @@ Copy `dist/<profile>/repo-scoped/dbt/` to `revops-data-platform/.agents/skills/d
 ## Bumping a pin
 
 Edit the `sha` in `sources.lock.json`, then `node build-hubs.mjs --profile mac-dev && node validate-hubs.mjs --profile mac-dev`. Patches assert they match exactly once, so upstream drift fails the build instead of shipping silently. Re-run the Tier 2 eval whenever a hub description or routing table changes.
+
+## Status
+
+Phase 1 (mac-dev) is rolled out: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 3/3 on Haiku and Sonnet. See `reports/mac-dev-rollout.md` for BEFORE/AFTER counts and the rollback path. Phase 2 (contabo-orca, herdr, levelpic-contabo) and Phase 3 (repo PRs: repo-scoped dbt, `.claude/rules`, AGENTS.md pointers) are not started.

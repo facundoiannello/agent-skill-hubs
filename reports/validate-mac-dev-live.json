@@ -1,0 +1,178 @@
+{
+  "profile": "mac-dev",
+  "live": true,
+  "at": "2026-12-17T22:08:05.639Z",
+  "passed": 21,
+  "total": 21,
+  "ms": 217,
+  "checks": [
+    {
+      "id": "build:frontmatter",
+      "title": "Top-level SKILL.md frontmatter is valid YAML with name == dir and description <= 1024 chars",
+      "pass": true,
+      "problems": [],
+      "info": "8 entries",
+      "ms": 1
+    },
+    {
+      "id": "build:placeholders",
+      "title": "Zero unrendered {{placeholder}} tokens (regex \\{\\{[a-z][a-z0-9_]*\\}\\}, JSX-safe) and zero <SKILL_BASE_DIR>",
+      "pass": true,
+      "problems": [],
+      "info": "282 text files scanned",
+      "ms": 8
+    },
+    {
+      "id": "build:no-nested-skill-frontmatter",
+      "title": "No spoke SKILL.md carries frontmatter (Codex recursively registers nested SKILL.md files that have it)",
+      "pass": true,
+      "problems": [],
+      "info": "39 nested SKILL.md files",
+      "ms": 2
+    },
+    {
+      "id": "build:router-paths",
+      "title": "Every routing-table path in hub SKILL.md resolves on disk; hub SKILL.md < 80 lines",
+      "pass": true,
+      "problems": [],
+      "info": "52 router paths",
+      "ms": 0
+    },
+    {
+      "id": "build:spoke-links",
+      "title": "Relative links inside spokes resolve (../<sibling>/..., [x](file.md), backticked references/ rules/ scripts/ paths)",
+      "pass": true,
+      "problems": [],
+      "info": "123 relative refs",
+      "ms": 7
+    },
+    {
+      "id": "build:script-paths",
+      "title": "Every script path the hubs tell agents to run exists (impeccable $HOME scripts, dbt repo-scoped scripts) and shell scripts are executable",
+      "pass": true,
+      "problems": [],
+      "info": "26 script refs",
+      "ms": 7
+    },
+    {
+      "id": "build:collisions",
+      "title": "Zero filename collisions: unique entry names (case-insensitive), hub roots hold only SKILL.md/UPSTREAM.md/licenses/spokes (+ native impeccable files)",
+      "pass": true,
+      "problems": [],
+      "info": "8 entries",
+      "ms": 0
+    },
+    {
+      "id": "build:aiforui-contract",
+      "title": "aiforui: 21 web spokes (no write-swift/animate-expo on non-iOS), RECIPES.md/CATALOG.md preserved per spoke, slash refs rewritten, agent-browser guardrail replaces raw Playwright/Chromium launch",
+      "pass": true,
+      "problems": [],
+      "info": "spokes=21 RECIPES.md=2 CATALOG.md=2",
+      "ms": 5
+    },
+    {
+      "id": "build:shims",
+      "title": "0-token shims: disable-model-invocation: true + agents/openai.yaml allow_implicit_invocation: false, target spoke exists, never /prototype",
+      "pass": true,
+      "problems": [],
+      "info": "4 shims",
+      "ms": 1
+    },
+    {
+      "id": "build:profile-scope",
+      "title": "Profile scope: dbt never global, forbidden hubs absent, impeccable rendered with $HOME scripts path",
+      "pass": true,
+      "problems": [],
+      "info": "",
+      "ms": 0
+    },
+    {
+      "id": "live:manifest",
+      "title": "Hub manifest present; every managed entry installed and byte-identical to the build (no drift)",
+      "pass": true,
+      "problems": [],
+      "info": "7 managed entries, 223 files verified",
+      "ms": 24
+    },
+    {
+      "id": "live:frontmatter",
+      "title": "Every skill in the canonical store has valid YAML frontmatter",
+      "pass": true,
+      "problems": [],
+      "info": "42 skills",
+      "ms": 11
+    },
+    {
+      "id": "live:placeholders",
+      "title": "Zero unrendered {{placeholder}} tokens across managed entries in the live store",
+      "pass": true,
+      "problems": [],
+      "info": "220 files",
+      "ms": 7
+    },
+    {
+      "id": "live:stale-dirs",
+      "title": "Zero stale v1 / deprecated / duplicate dirs across ~/.agents, ~/.claude, Antigravity and Codex skill dirs",
+      "pass": true,
+      "problems": [],
+      "info": "",
+      "ms": 1
+    },
+    {
+      "id": "live:claude-symlinks",
+      "title": "Every managed hub/shim is symlinked into ~/.claude/skills as ../../.agents/skills/<name>; zero dangling symlinks",
+      "pass": true,
+      "problems": [],
+      "info": "",
+      "ms": 0
+    },
+    {
+      "id": "live:claude-plugins",
+      "title": "Zero overlapping Claude plugins: impeccable@impeccable + frontend-design@claude-plugins-official disabled, superpowers enabled, no enabled plugin skill shadows a canonical skill",
+      "pass": true,
+      "problems": [],
+      "info": "7 Claude config dirs",
+      "ms": 19
+    },
+    {
+      "id": "live:scripts-any-cwd",
+      "title": "impeccable scripts (load-context.mjs, live.mjs --help, pin.mjs) run from an unrelated cwd without MODULE_NOT_FOUND",
+      "pass": true,
+      "problems": [],
+      "info": "cwd=/private/tmp/ash-cwd-3Jpofc",
+      "ms": 114
+    },
+    {
+      "id": "live:protected",
+      "title": "Protected entries untouched: por-board (real dir), orca-*, orchestration, superpowers/computer-use symlinks, ~/.claude/skills/synced",
+      "pass": true,
+      "problems": [],
+      "info": "14 protected paths",
+      "ms": 2
+    },
+    {
+      "id": "live:scope",
+      "title": "dbt has 0 global entries; mem0 repo-scoped (0 global); forbidden hubs/skills absent",
+      "pass": true,
+      "problems": [],
+      "info": "",
+      "ms": 0
+    },
+    {
+      "id": "live:skill-lock",
+      "title": "~/.agents/.skill-lock.json has no entries for replaced/removed skills (npx skills update cannot resurrect them)",
+      "pass": true,
+      "problems": [],
+      "info": "30 lock entries",
+      "ms": 0
+    },
+    {
+      "id": "live:frontmatter-patches",
+      "title": "Profile frontmatter patches applied (0-token setup utilities)",
+      "pass": true,
+      "problems": [],
+      "info": "",
+      "ms": 0
+    }
+  ]
+}
