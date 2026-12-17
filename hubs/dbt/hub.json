@@ -1,0 +1,33 @@
+{
+  "name": "dbt",
+  "kind": "compiled",
+  "scope": "repo",
+  "repoTarget": ".agents/skills/dbt",
+  "skillBaseDir": "\"$(git rev-parse --show-toplevel)/.agents/skills/dbt/spokes/<spoke>\"",
+  "globalSkillBaseDir": "\"$HOME/.agents/skills/dbt/spokes/<spoke>\"",
+  "description": "dbt analytics engineering in this repo: build or modify dbt models and SQL transformations (ref/source), run dbt commands, write data and unit tests, debug dbt errors and failed dbt Cloud jobs, Semantic Layer metrics and dimensions, dbt Mesh (contracts, versions, groups, cross-project refs), dbt-index, Mermaid lineage DAGs, dbt MCP server setup, Fusion and cross-platform migrations, natural-language questions answered through dbt, and fetching dbt docs. Routes to one spoke under spokes/<name>/. Not for UI, frontend or non-dbt work.",
+  "title": "dbt: analytics-engineering hub (repo-scoped)",
+  "intro": "All 13 dbt-labs agent skills packed as spokes (pinned `<!--ash:pin-->`). Pick ONE row and read every file on it in parallel in a single turn (paths are relative to this file). Spokes point to their own `references/` files: open only what the task needs.",
+  "source": "dbt",
+  "spokeRoot": ["skills/dbt/skills", "skills/dbt-extras/skills", "skills/dbt-migration/skills"],
+  "routes": [
+    ["using-dbt-for-analytics-engineering", "Build/modify models, SQL transformations, tests; explore sources; evaluate change impact"],
+    ["running-dbt-commands", "Run/build/test/compile/show with the right dbt executable and selectors"],
+    ["adding-dbt-unit-test", "Unit tests that mock upstream inputs (TDD for a model)"],
+    ["troubleshooting-dbt-job-errors", "A dbt Cloud / platform job failed: logs, Admin API, root cause"],
+    ["building-dbt-semantic-layer", "Semantic models, metrics, dimensions, time spine (MetricFlow)"],
+    ["answering-natural-language-questions-with-dbt", "Answer a business question by querying through dbt / Semantic Layer"],
+    ["working-with-dbt-mesh", "Mesh: contracts, versions, groups/access, cross-project refs"],
+    ["using-dbt-index", "Query project metadata with dbt-index (setup and commands)"],
+    ["creating-mermaid-dbt-dag", "Draw a model's lineage as a Mermaid DAG"],
+    ["configuring-dbt-mcp-server", "Set up the dbt MCP server (env vars, credentials, troubleshooting)"],
+    ["migrating-dbt-core-to-fusion", "Migrate a dbt Core project to the Fusion engine"],
+    ["migrating-dbt-project-across-platforms", "Move a dbt project to another warehouse/platform"],
+    ["fetching-dbt-docs", "Look up dbt documentation (llms.txt index, full-text search script)"]
+  ],
+  "sections": [
+    "## Scope\n\nThis hub is installed per repository (`revops-data-platform/.agents/skills/dbt`), never globally and never on Levelpic hosts. Script paths are pre-resolved from the repo root."
+  ],
+  "slashRewrite": false,
+  "skillBaseDirRewrite": true
+}

@@ -1,0 +1,29 @@
+{
+  "name": "mac-dev",
+  "description": "Facundo's 16 GB MacBook (macOS). Canonical store ~/.agents/skills, symlinked into ~/.claude/skills; Codex and Antigravity read ~/.agents/skills directly.",
+  "os": "darwin",
+  "ios": false,
+  "org": "point-of-rental",
+  "hubs": ["impeccable", "aiforui", "nextjs-react"],
+  "shims": ["ui-research", "break-ui", "review-animations", "ask-emil"],
+  "repoScopedHubs": { "dbt": ["revops-data-platform"] },
+  "forbiddenHubs": [],
+  "browserGuardrailReason": "This is a 16 GB Mac: at most 2 concurrent heavy workers, and agent-browser sessions auto-close after 2 minutes idle (AGENT_BROWSER_IDLE_TIMEOUT_MS=120000).",
+  "canonical": {
+    "remove": ["impeccable-v1", "nextjs-dupes", "superseded-ui", "dbt-global", "mem0-global", "absorbed-by-aiforui", "absorbed-by-nextjs-react"]
+  },
+  "harnesses": {
+    "claude": { "dir": "$HOME/.claude/skills", "symlinkCanonical": true, "remove": ["claude-stale", "impeccable-v1", "nextjs-dupes", "superseded-ui", "dbt-global", "mem0-global", "absorbed-by-aiforui", "absorbed-by-nextjs-react"] },
+    "antigravity": { "dir": "$HOME/.gemini/antigravity/skills", "symlinkCanonical": false, "remove": ["antigravity-stale"] },
+    "codex": { "dir": "$HOME/.codex/skills", "symlinkCanonical": false, "remove": ["codex-overlap"] }
+  },
+  "frontmatterPatches": {
+    "git-guardrails-claude-code": { "disable-model-invocation": true },
+    "setup-pre-commit": { "disable-model-invocation": true }
+  },
+  "claudePlugins": {
+    "disable": ["impeccable@impeccable", "frontend-design@claude-plugins-official"],
+    "mustStayEnabled": ["superpowers@claude-plugins-official"],
+    "configDirGlobs": ["$HOME/Library/Application Support/orca/claude-profiles/*/home"]
+  }
+}

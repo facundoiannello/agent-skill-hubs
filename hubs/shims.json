@@ -1,0 +1,10 @@
+{
+  "note": "0-token slash shims: disable-model-invocation hides them from Claude Code's model-visible list; agents/openai.yaml (allow_implicit_invocation: false) hides them from Codex's. Never add a /prototype shim (mattpocock/skills owns /prototype).",
+  "forbidden": ["prototype"],
+  "shims": {
+    "ui-research": { "hub": "aiforui", "spoke": "ui-research", "argumentHint": "[component, pattern or flow to research]", "summary": "research how the best products solve a UI pattern before building" },
+    "break-ui": { "hub": "aiforui", "spoke": "break-ui", "argumentHint": "[component or screen]", "summary": "stress-test a UI with worst-case data" },
+    "review-animations": { "hub": "aiforui", "spoke": "review-animations", "argumentHint": "[diff, PR or files]", "summary": "review the motion in a diff against a strict craft bar" },
+    "ask-emil": { "hub": "aiforui", "spoke": "ask-emil", "argumentHint": "[your situation]", "summary": "ask which aiforui spoke or flow fits your situation" }
+  }
+}

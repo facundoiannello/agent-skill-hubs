@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "note": "Pinned upstream sources. build-hubs.mjs fetches each repo into .cache/sources/<id>/ and checks out exactly `sha`. Bump a pin by editing `sha` (and `ref` for humans), rebuilding, and re-running validate-hubs.mjs + eval-routing.mjs.",
+  "sources": {
+    "impeccable": {
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable.git",
+      "ref": "skill-v3.1.1",
+      "sha": "4af581e23f17d112d8f9d6b7a5b7ff37823494e1",
+      "date": "2026-05-14",
+      "paths": { "skill": "skill", "categories": "scripts/lib/sub-pages-data.js" },
+      "license": "Apache-2.0"
+    },
+    "emil": {
+      "repo": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills.git",
+      "ref": "main",
+      "sha": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+      "date": "2026-12-17",
+      "paths": { "skills": "skills" },
+      "license": "see upstream LICENSE"
+    },
+    "dbt": {
+      "repo": "dbt-labs/dbt-agent-skills",
+      "url": "https://github.com/dbt-labs/dbt-agent-skills.git",
+      "ref": "main@2026-05-05 (last commit with the 13-skill set installed on mac-dev; tree hashes match ~/.agents/.skill-lock.json)",
+      "sha": "8f8066c4b29832265d2c9bbbfe6a4462d650a44f",
+      "date": "2026-05-05",
+      "paths": { "skills": ["skills/dbt/skills", "skills/dbt-extras/skills", "skills/dbt-migration/skills"] },
+      "license": "Apache-2.0"
+    },
+    "next-skills": {
+      "repo": "vercel-labs/next-skills",
+      "url": "https://github.com/vercel-labs/next-skills.git",
+      "ref": "main@2026-05-07 (parent of ae552b1 'Remove Next.js skills (moved to vercel/next.js)')",
+      "sha": "dc1de9caf7612d73f56a8dec3cb1bd6c9ec096b9",
+      "date": "2026-05-07",
+      "paths": { "next-best-practices": "skills/next-best-practices" },
+      "license": "MIT"
+    },
+    "vercel-agent-skills": {
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills.git",
+      "ref": "main",
+      "sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "date": "2026-12-11",
+      "paths": {
+        "vercel-react-best-practices": "skills/react-best-practices",
+        "vercel-composition-patterns": "skills/composition-patterns",
+        "web-design-guidelines": "skills/web-design-guidelines"
+      },
+      "license": "MIT"
+    },
+    "wshobson-agents": {
+      "repo": "wshobson/agents",
+      "url": "https://github.com/wshobson/agents.git",
+      "ref": "main",
+      "sha": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "date": "2026-12-14",
+      "paths": { "tailwind-design-system": "plugins/frontend-mobile-development/skills/tailwind-design-system" },
+      "license": "MIT"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "nextjs-react",
+  "kind": "compiled",
+  "description": "Next.js App Router and React engineering: server/client component boundaries, data fetching and caching, async patterns, route handlers, metadata, images and fonts, hydration errors, self-hosting; React/Next performance (waterfalls, bundle size, re-renders) from Vercel's React best practices; component API and composition patterns (compound components, boolean-prop sprawl, React 19); Tailwind CSS v4 design-system setup (tokens, theme, variants); and code review against Vercel's Web Interface Guidelines checklist. Routes to one spoke under spokes/<name>/. For visual design craft use impeccable, for motion use aiforui, for shadcn/ui components use shadcn, for deploys use deploy-to-vercel. Not for backend-only, SQL or non-React tasks.",
+  "title": "nextjs-react: Next.js + React engineering hub",
+  "intro": "Five pinned Vercel/Next/Tailwind skills packed as spokes (`<!--ash:pin-->`). Pick ONE row and read every file on it in parallel in a single turn (paths are relative to this file). Spoke SKILL.md files index their own rule/topic files: open only the ones the task needs.",
+  "spokes": {
+    "next-best-practices": { "source": "next-skills", "path": "skills/next-best-practices" },
+    "vercel-react-best-practices": { "source": "vercel-agent-skills", "path": "skills/react-best-practices" },
+    "vercel-composition-patterns": { "source": "vercel-agent-skills", "path": "skills/composition-patterns" },
+    "tailwind-design-system": { "source": "wshobson-agents", "path": "plugins/frontend-mobile-development/skills/tailwind-design-system" },
+    "web-design-guidelines": { "source": "vercel-agent-skills", "path": "skills/web-design-guidelines" }
+  },
+  "routes": [
+    ["next-best-practices", "Next.js App Router: RSC boundaries, data/async patterns, route handlers, metadata, image/font, hydration errors, self-hosting", ["SKILL.md"]],
+    ["vercel-react-best-practices", "React/Next performance: waterfalls, bundle size, re-renders, server and client perf", ["SKILL.md"]],
+    ["vercel-composition-patterns", "Component API design: boolean-prop sprawl, compound components, context, React 19 APIs", ["SKILL.md"]],
+    ["tailwind-design-system", "Tailwind CSS v4 design system: tokens, @theme, variants, dark mode", ["SKILL.md", "references/details.md", "references/advanced-patterns.md"]],
+    ["web-design-guidelines", "Check UI code against Vercel's Web Interface Guidelines (checklist review)", ["SKILL.md", "references/command.md"]]
+  ],
+  "sections": [
+    "## Neighbours (kept flat, not in this hub)\n\n`shadcn` (shadcn/ui components, registries, presets) and `deploy-to-vercel` (deploys) stay separate skills. Visual design craft is `impeccable`; motion and interaction is `aiforui`."
+  ],
+  "slashRewrite": false
+}

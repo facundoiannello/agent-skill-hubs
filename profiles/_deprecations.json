@@ -1,0 +1,15 @@
+{
+  "note": "Named groups of flat skills that the hubs replace or that move out of the global store. sync.sh backs up (moves) each existing entry to ~/.agents/.hub-backup/<ts>/ before removing it, and prunes the matching ~/.agents/.skill-lock.json entry so `npx skills update` cannot resurrect it. Protected names (por-board, carl, rdp-consumer, orca-*, orchestration, synced, superpowers symlink in ~/.agents/skills) are refused even if listed.",
+  "groups": {
+    "impeccable-v1": ["adapt", "animate", "arrange", "audit", "bolder", "clarify", "colorize", "critique", "delight", "distill", "extract", "harden", "normalize", "onboard", "optimize", "overdrive", "polish", "quieter", "teach-impeccable", "typeset"],
+    "nextjs-dupes": ["react-best-practices", "shadcn-ui", "frontend-design"],
+    "superseded-ui": ["design-taste-frontend", "framer-motion-animator", "hero-generator", "landing-page-design"],
+    "dbt-global": ["adding-dbt-unit-test", "answering-natural-language-questions-with-dbt", "building-dbt-semantic-layer", "configuring-dbt-mcp-server", "creating-mermaid-dbt-dag", "fetching-dbt-docs", "migrating-dbt-core-to-fusion", "migrating-dbt-project-across-platforms", "running-dbt-commands", "troubleshooting-dbt-job-errors", "using-dbt-for-analytics-engineering", "using-dbt-index", "working-with-dbt-mesh"],
+    "mem0-global": ["mem0", "mem0-cli", "mem0-vercel-ai-sdk"],
+    "absorbed-by-aiforui": ["animation-vocabulary", "apple-design", "emil-design-eng", "improve-animations"],
+    "absorbed-by-nextjs-react": ["next-best-practices", "vercel-react-best-practices", "vercel-composition-patterns", "tailwind-design-system", "web-design-guidelines"],
+    "claude-stale": ["superpowers", "nextjs-skills", "improve-animations"],
+    "antigravity-stale": ["adapt", "agent-browser", "animate", "arrange", "audit", "bolder", "clarify", "colorize", "critique", "delight", "distill", "extract", "frontend-design", "harden", "normalize", "onboard", "optimize", "overdrive", "polish", "quieter", "shadcn", "supabase-postgres-best-practices", "teach-impeccable", "typeset", "vercel-react-best-practices"],
+    "codex-overlap": ["emil-design-eng", "fetching-dbt-docs", "shadcn-ui", "using-dbt-for-analytics-engineering"]
+  }
+}

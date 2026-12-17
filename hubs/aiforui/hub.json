@@ -1,0 +1,125 @@
+{
+  "name": "aiforui",
+  "kind": "compiled",
+  "description": "Motion and interaction craft for web UI (Emil Kowalski's aiforui.dev skills): build or fix animations and transitions (springs, easing, stagger/choreography, interruption, exits), drag/swipe/sheet gestures, animation jank and dropped frames, layout shift (CLS) and content that jumps, mobile-web native feel, researching how the best products solve a UI pattern, stress-testing UI with worst-case data, picking a UI library, Sonner toasts, multi-variant prototypes behind a picker, and naming a motion effect. Routes to one spoke under spokes/<name>/. For layout, spacing, typography, color, UX copy or design-system work use impeccable. Not for backend, SQL or non-UI tasks.",
+  "title": "aiforui: motion & interaction hub",
+  "intro": "Emil Kowalski's aiforui.dev skills, packed as spokes (pinned `<!--ash:pin-->`). Pick ONE row, then read every file on that row in parallel in a single turn (paths are relative to this file). Load nothing else unless the spoke tells you to.",
+  "source": "emil",
+  "spokeRoot": "skills",
+  "iosOnly": [
+    "write-swift",
+    "animate-expo"
+  ],
+  "routes": [
+    [
+      "animate",
+      "Build one web animation or transition (should it animate, tool, curve, duration, exit)"
+    ],
+    [
+      "choreograph",
+      "Several elements move together: stagger, hero entrance, view swap, item exit"
+    ],
+    [
+      "gestures",
+      "Drag, swipe, sheet, snap points, swipe-to-dismiss that track the finger"
+    ],
+    [
+      "animation-performance",
+      "Animation is janky or drops frames; which property to animate"
+    ],
+    [
+      "interrupt-ui",
+      "Animations jump, restart or ignore clicks when interrupted"
+    ],
+    [
+      "review-animations",
+      "Review the motion in a diff against a strict craft bar"
+    ],
+    [
+      "improve-animations",
+      "Audit all motion in a codebase into prioritized plans (read-only)"
+    ],
+    [
+      "find-animation-opportunities",
+      "What could animate here? Proposals with exact values (read-only)"
+    ],
+    [
+      "remove-animations",
+      "Too much motion, app feels slow: subtract animations"
+    ],
+    [
+      "fix-layout-shift",
+      "Layout shift / CLS: content jumps on load or after a click"
+    ],
+    [
+      "break-ui",
+      "Stress-test UI with worst-case data (long names, empty, huge counts)"
+    ],
+    [
+      "mobile-native",
+      "Web app should feel native on a phone (100vh, tap flash, safe areas)"
+    ],
+    [
+      "ui-research",
+      "Research how the best products solve a UI pattern before building"
+    ],
+    [
+      "prototype",
+      "Several genuinely different variants behind a live picker"
+    ],
+    [
+      "pick-ui-library",
+      "Choose a library: toast, drawer, command menu, DnD, charts, state"
+    ],
+    [
+      "ask-sonner",
+      "Sonner toasts: setup, promise toasts, styling, troubleshooting"
+    ],
+    [
+      "animation-vocabulary",
+      "What is this motion effect called?"
+    ],
+    [
+      "apple-design",
+      "Apple-style fluid physical motion, materials and depth on the web"
+    ],
+    [
+      "emil-design-eng",
+      "Component interaction polish when no narrower spoke fits"
+    ],
+    [
+      "learn-taste",
+      "Turn this session's design corrections into rules"
+    ],
+    [
+      "ask-emil",
+      "Unsure which spoke fits? Router over all spokes"
+    ],
+    [
+      "write-swift",
+      "Modern Swift / Swift 6 concurrency / native iOS (iOS hosts only)"
+    ],
+    [
+      "animate-expo",
+      "Animations and gestures in React Native / Expo (iOS hosts only)"
+    ]
+  ],
+  "sections": [
+    "## Ownership boundary\n\n`impeccable` owns layout, spacing, typography, color, UX copy, design-system audit/polish and PRODUCT.md / DESIGN.md. `aiforui` owns UI pattern research, motion physics (springs, choreography, interruption), touch gestures, mobile-native feel, layout-shift fixes and worst-case data stress tests. When both apply, aiforui governs motion physics and impeccable governs layout/type/color/copy. DESIGN.md belongs to impeccable: aiforui spokes (e.g. learn-taste) may append motion rules under their own heading, never rewrite impeccable's sections.",
+    "<!--ash:guardrail-->",
+    "## Slash commands\n\n`/ui-research`, `/break-ui`, `/review-animations` and `/ask-emil` are 0-token shims that open the matching spoke. Every other spoke is reached through this table, never as `/<name>`. There is deliberately no `/prototype` shim: `/prototype` belongs to mattpocock/skills; use `spokes/prototype/` here."
+  ],
+  "slashRewrite": true,
+  "patches": [
+    {
+      "spoke": "fix-layout-shift",
+      "file": "SKILL.md",
+      "find": "With a browser available, write a small Playwright harness in the project: run `npm i -D playwright-core` and `npx playwright-core install ffmpeg` (Playwright's own build, for recording video), and launch Google Chrome with `chromium.launch({ channel: \"chrome\" })`. For each route at each width, the harness:",
+      "replace": "With a browser available, drive it with `agent-browser` (host guardrail, see the top of this file): never run `npm i -D playwright-core`, never download browser or ffmpeg builds, never call `chromium.launch()`. Write the harness as a short shell script of `agent-browser` calls, run one browser session at a time, and register `trap 'agent-browser close' EXIT` before the first `open` so the browser is torn down even when a step fails. For each route at each width, the harness:"
+    }
+  ],
+  "spokeGuardrails": {
+    "fix-layout-shift": "## Host guardrail (agent-skill-hubs): browser\n\n<!--ash:guardrail-reason--> This overrides the Playwright harness below. Use `agent-browser` only: `agent-browser set viewport 390 844` (or `set device`) for widths, `--state auth.json` for the saved session, `agent-browser record start <file>.webm <url>` / `record stop` for video, `agent-browser eval` to install the observer right after `open` (it uses `buffered: true`, so shifts before injection are still captured) and later to read `JSON.stringify(window.__shifts)`, `agent-browser wait 3000` for late shifts, and `agent-browser find role button click` for flows. agent-browser has no network/CPU throttling: say the run is unthrottled, or ask the user to throttle in DevTools. One session at a time, always `agent-browser close` (trap on EXIT). Never raw headless Chrome or `--remote-debugging-port`.\n"
+  },
+  "guardrail": "## Host guardrail: browser work\n\nSpokes that drive a browser (fix-layout-shift, ui-research, interrupt-ui, break-ui, prototype) use `agent-browser` (`open`, `eval`, `screenshot`, `record`, `close`), one session at a time, always closed with `agent-browser close` (trap on EXIT). Never install `playwright-core`, never call `chromium.launch()`, never start raw headless Chrome or `--remote-debugging-port`. <!--ash:guardrail-reason-->"
+}

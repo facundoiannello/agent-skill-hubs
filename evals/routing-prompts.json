@@ -1,0 +1,31 @@
+{
+  "note": "Tier 2 routing eval. Run only when a hub description/routing table changes or a major model ships. 10 positive domain triggers, 5 impeccable-vs-aiforui disambiguations, 5 non-domain dormancy checks, plus 3 live 2-hop spoke-load smoke checks.",
+  "domainSkills": ["impeccable", "aiforui", "nextjs-react", "dbt", "ui-research", "break-ui", "review-animations", "ask-emil"],
+  "cases": [
+    { "id": "P01", "kind": "positive", "expect": "impeccable", "prompt": "The settings page feels cluttered: tighten the spacing, fix the type hierarchy and make the section headings scan better." },
+    { "id": "P02", "kind": "positive", "expect": "impeccable", "prompt": "Audit our pricing page for visual hierarchy, color contrast and UX copy problems and give me a prioritized fix list." },
+    { "id": "P03", "kind": "positive", "expect": "impeccable", "prompt": "Write a DESIGN.md that captures our current colors, typography, spacing and component patterns." },
+    { "id": "P04", "kind": "positive", "expect": "aiforui", "prompt": "The bottom sheet should follow my finger 1:1 while dragging and fling closed based on release velocity." },
+    { "id": "P05", "kind": "positive", "expect": "aiforui", "prompt": "Our dashboard jumps around while the charts and web fonts load. Find and fix the layout shift." },
+    { "id": "P06", "kind": "positive", "expect": "aiforui", "prompt": "What's it called when a popover scales up from its trigger with a tiny overshoot bounce?" },
+    { "id": "P07", "kind": "positive", "expect": "nextjs-react", "prompt": "I get a hydration mismatch in a Next.js App Router page that renders Date.now() inside a server component. Fix it." },
+    { "id": "P08", "kind": "positive", "expect": "nextjs-react", "prompt": "Our React app re-renders the whole list on every keystroke and ships a 2 MB bundle. Optimize it following Vercel's React performance guidance." },
+    { "id": "P09", "kind": "positive", "expect": "dbt", "context": "revops-data-platform", "prompt": "Add a unit test for the stg_orders dbt model that mocks its upstream source rows." },
+    { "id": "P10", "kind": "positive", "expect": "dbt", "context": "revops-data-platform", "prompt": "The nightly dbt Cloud job failed with a compilation error in fct_revenue. Figure out why." },
+    { "id": "D01", "kind": "disambiguation", "expect": "aiforui", "prompt": "Make the toast entrance feel physical with a spring instead of the linear fade, and make sure it can be interrupted mid-animation." },
+    { "id": "D02", "kind": "disambiguation", "expect": "impeccable", "prompt": "The onboarding screens look bland. Make the typography bolder and add a stronger color accent." },
+    { "id": "D03", "kind": "disambiguation", "expect": "aiforui", "prompt": "Before we build our command palette, research how Linear, Raycast and Vercel handle it and recommend exact values for ours." },
+    { "id": "D04", "kind": "disambiguation", "expect": "impeccable", "prompt": "Polish the empty state on the projects page: alignment, spacing and clearer copy." },
+    { "id": "D05", "kind": "disambiguation", "expect": "aiforui", "prompt": "Stress-test the user profile card with extremely long names, missing avatars and 10,000 followers, and show me what breaks." },
+    { "id": "N01", "kind": "dormancy", "prompt": "Summarize this week's updates on the PM board and tell me which items are blocked." },
+    { "id": "N02", "kind": "dormancy", "prompt": "Check this Mac's memory pressure and list the top 5 processes by resident memory." },
+    { "id": "N03", "kind": "dormancy", "prompt": "Write a Python script that parses nginx access logs and prints the 10 most frequent client IPs." },
+    { "id": "N04", "kind": "dormancy", "prompt": "Add a composite index on the Postgres orders table for (customer_id, created_at) and explain the query plan change." },
+    { "id": "N05", "kind": "dormancy", "prompt": "Write a FastAPI endpoint that validates a webhook signature with HMAC-SHA256 and rejects replays." }
+  ],
+  "live": [
+    { "id": "L01", "expectSkill": "aiforui", "expectFile": "spokes/fix-layout-shift/SKILL.md", "prompt": "The hero headline on our marketing site jumps when the web font finishes loading (CLS 0.25). Fix the layout shift." },
+    { "id": "L02", "expectSkill": "nextjs-react", "expectFile": "spokes/next-best-practices/SKILL.md", "prompt": "Fix a hydration mismatch in a Next.js App Router page that renders new Date().toLocaleString() during render." },
+    { "id": "L03", "expectSkill": "dbt", "expectFile": "spokes/adding-dbt-unit-test/SKILL.md", "context": "revops-data-platform", "prompt": "Add a dbt unit test for the stg_orders model that mocks its upstream source rows." }
+  ]
+}

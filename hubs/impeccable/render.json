@@ -1,0 +1,17 @@
+{
+  "source": "impeccable",
+  "note": "Renders the raw pbakaus/impeccable skill/ templates once for the shared canonical store (~/.agents/skills), read by Claude Code, Codex and Antigravity alike. Placeholder values are harness-neutral; scripts_path is absolute via $HOME so every script works from any cwd (upstream's built output hardcodes project-relative .claude/skills/impeccable/scripts, which fails globally with MODULE_NOT_FOUND).",
+  "placeholders": {
+    "scripts_path": "\"$HOME/.agents/skills/impeccable/scripts\"",
+    "model": "the model",
+    "config_file": "AGENTS.md",
+    "ask_instruction": "ask the user directly to clarify what you cannot infer (use the harness's structured question tool when it has one).",
+    "command_prefix": "/"
+  },
+  "description": "Visual design craft for frontend UI: design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, colorize, typeset, layout, extract, bolder, quieter, delight or overdrive an interface. Covers websites, landing pages, dashboards, product UI, components, forms, settings, onboarding and empty states: visual hierarchy, information architecture, spacing, layout, alignment, typography, color, theming, UX copy, error states, accessibility, responsive behavior, anti-patterns, design systems and tokens, PRODUCT.md/DESIGN.md context, and live browser iteration. Owns layout, type, color, copy and design-system decisions. For motion physics (springs, choreography, gestures), UI pattern research, layout-shift (CLS) fixes or worst-case data stress tests, use aiforui. Not for backend-only or non-UI tasks.",
+  "boundary": "## Ownership boundary (agent-skill-hubs)\n\n`impeccable` owns layout, spacing, typography, color, UX copy, design-system audit/polish, and the PRODUCT.md / DESIGN.md context. `aiforui` (`~/.agents/skills/aiforui/SKILL.md`) owns UI pattern research, motion physics (springs, choreography, interruption), touch gestures, mobile-native feel, layout-shift (CLS) fixes and worst-case data stress tests. When both apply, aiforui governs motion physics and impeccable governs layout/type/color/copy; DESIGN.md belongs to impeccable: aiforui spokes (e.g. learn-taste) may append motion/interaction rules under their own heading but never rewrite impeccable's sections.\n",
+  "copyRootFiles": [
+    "LICENSE",
+    "NOTICE.md"
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "herdr",
+  "description": "herdr Linux host (Levelpic). No dbt, no por-board, no macOS/Swift skills.",
+  "os": "linux",
+  "ios": false,
+  "org": "levelpic",
+  "hubs": [
+    "impeccable",
+    "aiforui",
+    "nextjs-react"
+  ],
+  "shims": [
+    "ui-research",
+    "break-ui",
+    "review-animations",
+    "ask-emil"
+  ],
+  "repoScopedHubs": {},
+  "forbiddenHubs": [
+    "dbt"
+  ],
+  "browserGuardrailReason": "Shared Linux server: one agent-browser session at a time, closed as soon as the step ends.",
+  "canonical": {
+    "remove": [
+      "impeccable-v1",
+      "nextjs-dupes",
+      "superseded-ui",
+      "dbt-global",
+      "mem0-global",
+      "absorbed-by-aiforui",
+      "absorbed-by-nextjs-react"
+    ]
+  },
+  "harnesses": {
+    "claude": {
+      "dir": "$HOME/.claude/skills",
+      "symlinkCanonical": true,
+      "remove": [
+        "claude-stale",
+        "impeccable-v1",
+        "nextjs-dupes",
+        "superseded-ui",
+        "dbt-global",
+        "mem0-global",
+        "absorbed-by-aiforui",
+        "absorbed-by-nextjs-react"
+      ]
+    },
+    "antigravity": {
+      "dir": "$HOME/.gemini/antigravity/skills",
+      "symlinkCanonical": false,
+      "remove": [
+        "antigravity-stale"
+      ]
+    },
+    "codex": {
+      "dir": "$HOME/.codex/skills",
+      "symlinkCanonical": false,
+      "remove": [
+        "codex-overlap"
+      ]
+    }
+  },
+  "frontmatterPatches": {
+    "git-guardrails-claude-code": {
+      "disable-model-invocation": true
+    },
+    "setup-pre-commit": {
+      "disable-model-invocation": true
+    }
+  },
+  "claudePlugins": {
+    "disable": [
+      "impeccable@impeccable",
+      "frontend-design@claude-plugins-official"
+    ],
+    "mustStayEnabled": [
+      "superpowers@claude-plugins-official"
+    ],
+    "configDirGlobs": []
+  },
+  "forbiddenSkills": [
+    "por-board",
+    "write-swift",
+    "animate-expo"
+  ],
+  "phase": "2 (not yet rolled out; audit the host and adjust removal groups before the first sync)"
+}
