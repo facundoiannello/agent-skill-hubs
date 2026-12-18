@@ -9,6 +9,6 @@
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/bin:$HOME/.agent-browser/local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 command -v node >/dev/null 2>&1 || { echo "setup-browser.sh: node (>=18) is required" >&2; exit 1; }
 exec node "$HERE/lib/browser-setup.mjs" "$@"
