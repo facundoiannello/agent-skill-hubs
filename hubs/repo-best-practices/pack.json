@@ -1,0 +1,16 @@
+{
+  "name": "repo-best-practices",
+  "kind": "pack",
+  "source": "repo-best-practices",
+  "skills": [
+    "rbp-new-repo",
+    "rbp-ui",
+    "rbp-ci",
+    "rbp-alerts",
+    "rbp-agent-surface"
+  ],
+  "bundleReferencedStandards": true,
+  "copyRootFiles": [
+    "LICENSE"
+  ]
+}

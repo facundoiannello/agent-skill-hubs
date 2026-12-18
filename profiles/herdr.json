@@ -10,6 +10,12 @@
     "nextjs-react",
     "agent-browser"
   ],
+  "skillPacks": [
+    "repo-best-practices"
+  ],
+  "globalRules": [
+    "rbp-routing"
+  ],
   "shims": [
     "ui-research",
     "break-ui",

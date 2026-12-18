@@ -5,6 +5,8 @@
   "ios": false,
   "org": "point-of-rental",
   "hubs": ["impeccable", "aiforui", "nextjs-react", "agent-browser"],
+  "skillPacks": ["repo-best-practices"],
+  "globalRules": ["rbp-routing"],
   "shims": ["ui-research", "break-ui", "review-animations", "ask-emil"],
   "repoScopedHubs": { "dbt": ["revops-data-platform"] },
   "forbiddenHubs": [],

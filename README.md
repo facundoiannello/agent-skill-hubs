@@ -12,6 +12,7 @@ One canonical store per host (`~/.agents/skills/`), a few routed hubs instead of
 | `aiforui` | compiled | 21 web/UI skills from `emilkowalski/skills` as `spokes/<name>/` (`write-swift`, `animate-expo` only on iOS hosts). Sibling `/slash` refs rewritten to spoke paths, impeccable ownership boundary, agent-browser guardrail replacing `fix-layout-shift`'s raw Playwright/Chromium launch. |
 | `nextjs-react` | compiled | `next-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns`, `tailwind-design-system`, `web-design-guidelines`. `shadcn` and `deploy-to-vercel` stay flat. |
 | `agent-browser` | local | Fleet Lightweight Browser Policy wrapper over `agent-browser` (`>=0.45.1`) + `lightpanda` (`1.0.10`): enforces Tier 0 HTTP (`curl`/`agent-browser read`) -> Tier 1 `--engine lightpanda` (~45-100 MB RAM) -> Tier 2 single shared `default` Chrome session with `tab new`/`tab close` and `batch` (never per-task `--session <name>`), auto-closed after 30s idle (`idleTimeout: "30s"`). |
+| `repo-best-practices` | skill pack | 5 focused engineering standards skills from `facundoiannello/repo-best-practices` (`rbp-new-repo`, `rbp-ui`, `rbp-ci`, `rbp-alerts`, `rbp-agent-surface`) with their referenced `standards/*.md` docs bundled per skill, plus the concise 5-line `templates/rbp-routing.md` global routing rule synced by `./sync.sh`. |
 | `dbt` | compiled, repo-scoped | All 13 `dbt-labs/dbt-agent-skills` skills; `<SKILL_BASE_DIR>` pre-resolved from the repo root. Built to `dist/<profile>/repo-scoped/dbt/`; never global, never on Levelpic hosts. |
 | `/ui-research`, `/break-ui`, `/review-animations`, `/ask-emil` | 0-token shims | `disable-model-invocation: true` (Claude) plus `agents/openai.yaml` `allow_implicit_invocation: false` (Codex). Never `/prototype` (mattpocock/skills owns it). |
 
@@ -30,8 +31,8 @@ build-hubs.mjs            deterministic builder -> dist/<profile>/ (+ BUILD.json
 validate-hubs.mjs         Tier 1: build checks, plus --live host checks
 eval-routing.mjs          Tier 2: 20 routing prompts + 4 live 2-hop spoke/reference loads (claude CLI)
 census.mjs                skill counts per harness dir, Claude plugins, model-visible totals (--probe asks codex/claude)
-sync.sh, lib/sync.mjs     manifest-owned apply / rollback / status (also onto fresh hosts with no ~/.agents)
-templates/                Layer 2: .claude/rules/<domain>.md and AGENTS.md pointers for Phase 3 repo PRs
+sync.sh, lib/sync.mjs     manifest-owned apply / rollback / status + marker-managed global rules (also onto fresh hosts with no ~/.agents)
+templates/                global rule blocks (browser-policy.md, rbp-routing.md) + Layer 2 .claude/rules/<domain>.md and AGENTS.md pointers
 reports/, evals/results/  recorded BEFORE/AFTER census, validator and eval output
 ```
 
