@@ -29,7 +29,7 @@ build-hubs.mjs            deterministic builder -> dist/<profile>/ (+ BUILD.json
 validate-hubs.mjs         Tier 1: build checks, plus --live host checks
 eval-routing.mjs          Tier 2: 20 routing prompts + 4 live 2-hop spoke/reference loads (claude CLI)
 census.mjs                skill counts per harness dir, Claude plugins, model-visible totals (--probe asks codex/claude)
-sync.sh, lib/sync.mjs     manifest-owned apply / rollback / status
+sync.sh, lib/sync.mjs     manifest-owned apply / rollback / status (also onto fresh hosts with no ~/.agents)
 templates/                Layer 2: .claude/rules/<domain>.md and AGENTS.md pointers for Phase 3 repo PRs
 reports/, evals/results/  recorded BEFORE/AFTER census, validator and eval output
 ```
@@ -70,4 +70,4 @@ Edit the `sha` in `sources.lock.json`, then `node build-hubs.mjs --profile mac-d
 
 Phase 1 (mac-dev) is rolled out: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 3/3 on Haiku and Sonnet. See `reports/mac-dev-rollout.md` for BEFORE/AFTER counts and the rollback path.
 
-Phase 2 (2026-12-18): impeccable bumped to skill-v4.13.19 (herdr already ran 4.5.0, so the v3.1.1 pin would have downgraded it) and mac-dev re-synced: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 4/4 on Haiku and Sonnet. herdr is rolled out (Tier 1 live 21/21). contabo-orca and levelpic-contabo are blocked on GitHub read access to this private repo. See `reports/remote-rollout.md`. Phase 3 (repo PRs: repo-scoped dbt, `.claude/rules`, AGENTS.md pointers) is not started.
+Phase 2 (2026-12-18): impeccable bumped to skill-v4.13.19 (herdr already ran 4.5.0, so the v3.1.1 pin would have downgraded it) and mac-dev re-synced: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 4/4 on Haiku and Sonnet. herdr, contabo-orca and levelpic-contabo are rolled out (Tier 1 live 21/21 on each). See `reports/remote-rollout.md` for the 4-host scorecard, `claude doctor` findings and rollback paths. Phase 3 (repo PRs: repo-scoped dbt, `.claude/rules`, AGENTS.md pointers) is not started.

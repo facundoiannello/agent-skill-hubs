@@ -84,5 +84,5 @@
     "write-swift",
     "animate-expo"
   ],
-  "phase": "2 (blocked 2026-12-18: user levelpic-runner has no GitHub login; see reports/remote-rollout.md)"
+  "phase": "2 (rolled out 2026-12-18 at a0560b3, backup ~/.agents/.hub-backup/20261218-022852Z; see reports/remote-rollout.md)"
 }

@@ -1,0 +1,167 @@
+{
+  "label": "after",
+  "host": "contabo-orca",
+  "takenAt": "2026-12-18T02:28:36.730Z",
+  "dirs": {
+    "agents": {
+      "dir": "~/.agents/skills",
+      "exists": true,
+      "entries": 7,
+      "realDirs": 7,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 7,
+      "modelVisible": 3,
+      "zeroToken": [
+        "ask-emil",
+        "break-ui",
+        "review-animations",
+        "ui-research"
+      ],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": [
+        "aiforui",
+        "ask-emil",
+        "break-ui",
+        "impeccable",
+        "nextjs-react",
+        "review-animations",
+        "ui-research"
+      ]
+    },
+    "claude": {
+      "dir": "~/.claude/skills",
+      "exists": true,
+      "entries": 8,
+      "realDirs": 1,
+      "symlinks": 7,
+      "danglingSymlinks": [],
+      "skills": 7,
+      "modelVisible": 3,
+      "zeroToken": [
+        "ask-emil",
+        "break-ui",
+        "review-animations",
+        "ui-research"
+      ],
+      "nestedContainers": {
+        "synced": 15
+      },
+      "nestedModelVisible": 15,
+      "invalidFrontmatter": [],
+      "names": [
+        "aiforui",
+        "ask-emil",
+        "break-ui",
+        "impeccable",
+        "nextjs-react",
+        "review-animations",
+        "synced",
+        "ui-research"
+      ]
+    },
+    "antigravity": {
+      "dir": "~/.gemini/antigravity/skills",
+      "exists": false,
+      "entries": 0,
+      "realDirs": 0,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": []
+    },
+    "codex": {
+      "dir": "~/.codex/skills",
+      "exists": false,
+      "entries": 0,
+      "realDirs": 0,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": []
+    }
+  },
+  "claudePlugins": [
+    {
+      "configDir": "~/.claude",
+      "enabledPlugins": [],
+      "pluginSkills": []
+    }
+  ],
+  "modelVisible": {
+    "canonicalStore_agentsSkills": 3,
+    "claudeCode_userSkills": 3,
+    "claudeCode_pluginSkills": 0,
+    "claudeCode_syncedCloudSkills_untouched": 15,
+    "claudeCode_effectiveTotal": 18,
+    "codex_total": 3,
+    "antigravity_total": 3
+  },
+  "probe": {
+    "codex": {
+      "error": "spawnSync codex ENOENT"
+    },
+    "claude": {
+      "invocableSkills": 42,
+      "plugins": [
+        "orca-agent-view@inline"
+      ],
+      "names": [
+        "aiforui",
+        "ask-emil",
+        "break-ui",
+        "impeccable",
+        "nextjs-react",
+        "review-animations",
+        "ui-research",
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "anthropic-skills:android-widget-builder",
+        "anthropic-skills:built-in-browser",
+        "anthropic-skills:chrome-browser",
+        "anthropic-skills:computer-use",
+        "anthropic-skills:deep-research",
+        "anthropic-skills:docs",
+        "anthropic-skills:docx",
+        "anthropic-skills:google-workspace",
+        "anthropic-skills:import-memory",
+        "anthropic-skills:iphone-widget-builder",
+        "anthropic-skills:morning",
+        "anthropic-skills:pdf",
+        "anthropic-skills:pptx",
+        "anthropic-skills:skill-creator",
+        "anthropic-skills:xlsx"
+      ]
+    }
+  }
+}

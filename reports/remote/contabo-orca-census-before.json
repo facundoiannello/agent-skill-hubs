@@ -1,0 +1,135 @@
+{
+  "label": "before",
+  "host": "contabo-orca",
+  "takenAt": "2026-12-18T02:27:14.004Z",
+  "dirs": {
+    "agents": {
+      "dir": "~/.agents/skills",
+      "exists": false,
+      "entries": 0,
+      "realDirs": 0,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": []
+    },
+    "claude": {
+      "dir": "~/.claude/skills",
+      "exists": true,
+      "entries": 1,
+      "realDirs": 1,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {
+        "synced": 15
+      },
+      "nestedModelVisible": 15,
+      "invalidFrontmatter": [],
+      "names": [
+        "synced"
+      ]
+    },
+    "antigravity": {
+      "dir": "~/.gemini/antigravity/skills",
+      "exists": false,
+      "entries": 0,
+      "realDirs": 0,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": []
+    },
+    "codex": {
+      "dir": "~/.codex/skills",
+      "exists": false,
+      "entries": 0,
+      "realDirs": 0,
+      "symlinks": 0,
+      "danglingSymlinks": [],
+      "skills": 0,
+      "modelVisible": 0,
+      "zeroToken": [],
+      "nestedContainers": {},
+      "nestedModelVisible": 0,
+      "invalidFrontmatter": [],
+      "names": []
+    }
+  },
+  "claudePlugins": [
+    {
+      "configDir": "~/.claude",
+      "enabledPlugins": [],
+      "pluginSkills": []
+    }
+  ],
+  "modelVisible": {
+    "canonicalStore_agentsSkills": 0,
+    "claudeCode_userSkills": 0,
+    "claudeCode_pluginSkills": 0,
+    "claudeCode_syncedCloudSkills_untouched": 15,
+    "claudeCode_effectiveTotal": 15,
+    "codex_total": 0,
+    "antigravity_total": 0
+  },
+  "probe": {
+    "codex": {
+      "error": "spawnSync codex ENOENT"
+    },
+    "claude": {
+      "invocableSkills": 35,
+      "plugins": [
+        "orca-agent-view@inline"
+      ],
+      "names": [
+        "deep-research",
+        "design",
+        "design-sync",
+        "dataviz",
+        "update-config",
+        "verify",
+        "debug",
+        "code-review",
+        "simplify",
+        "batch",
+        "fewer-permission-prompts",
+        "doctor",
+        "claude-approvals",
+        "loop",
+        "schedule",
+        "claude-api",
+        "workflow-authoring",
+        "run",
+        "run-skill-generator",
+        "plugin-authoring",
+        "anthropic-skills:android-widget-builder",
+        "anthropic-skills:built-in-browser",
+        "anthropic-skills:chrome-browser",
+        "anthropic-skills:computer-use",
+        "anthropic-skills:deep-research",
+        "anthropic-skills:docs",
+        "anthropic-skills:docx",
+        "anthropic-skills:google-workspace",
+        "anthropic-skills:import-memory",
+        "anthropic-skills:iphone-widget-builder",
+        "anthropic-skills:morning",
+        "anthropic-skills:pdf",
+        "anthropic-skills:pptx",
+        "anthropic-skills:skill-creator",
+        "anthropic-skills:xlsx"
+      ]
+    }
+  }
+}
