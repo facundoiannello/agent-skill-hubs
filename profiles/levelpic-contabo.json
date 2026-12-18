@@ -77,7 +77,9 @@
     "mustStayEnabled": [
       "superpowers@claude-plugins-official"
     ],
-    "configDirGlobs": []
+    "configDirGlobs": [
+      "$HOME/.orca/claude-profiles/*/home"
+    ]
   },
   "forbiddenSkills": [
     "por-board",

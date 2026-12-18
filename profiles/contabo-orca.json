@@ -79,7 +79,9 @@
     "mustStayEnabled": [
       "superpowers@claude-plugins-official"
     ],
-    "configDirGlobs": []
+    "configDirGlobs": [
+      "$HOME/.orca/claude-profiles/*/home"
+    ]
   },
   "phase": "2 (not yet rolled out; audit the host and adjust removal groups before the first sync)"
 }

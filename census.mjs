@@ -4,6 +4,7 @@
 //
 //   node census.mjs [--json] [--out reports/census-<label>.json] [--label before]
 //                   [--claude-config-globs '$HOME/Library/Application Support/orca/claude-profiles/*/home']
+//                   (default: that path on macOS, $HOME/.orca/claude-profiles/*/home on Linux)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -13,7 +14,8 @@ const args = process.argv.slice(2);
 const opt = (k, d = null) => { const i = args.indexOf(k); return i === -1 ? d : args[i + 1]; };
 const label = opt('--label', 'now');
 const out = opt('--out');
-const globs = opt('--claude-config-globs', '$HOME/Library/Application Support/orca/claude-profiles/*/home').split(',').filter(Boolean);
+const ORCA_PROFILES = process.platform === 'darwin' ? '$HOME/Library/Application Support/orca/claude-profiles/*/home' : '$HOME/.orca/claude-profiles/*/home';
+const globs = opt('--claude-config-globs', ORCA_PROFILES).split(',').filter(Boolean);
 
 export function census(extraGlobs = globs) {
   const dirs = {};
