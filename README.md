@@ -8,7 +8,7 @@ One canonical store per host (`~/.agents/skills/`), a few routed hubs instead of
 
 | Entry | Kind | What it is |
 |---|---|---|
-| `impeccable` | native | `pbakaus/impeccable` skill-v3.1.1 raw templates rendered once; `{{scripts_path}}` becomes `"$HOME/.agents/skills/impeccable/scripts"` so the scripts run from any cwd and every harness. Replaces the 20 stale v1 flat dirs and the duplicate Claude plugin. |
+| `impeccable` | native | `pbakaus/impeccable` skill-v4.13.19: upstream's own harness-neutral `.agents/skills/impeccable` build, with its project-relative scripts path rewritten to `"$HOME/.agents/skills/impeccable/scripts"` so the engine launcher (`scripts/impeccable`, which downloads a checksum-verified binary into `~/.impeccable/bin/<version>/` on first use) runs from any cwd and every harness. Replaces the 20 stale v1 flat dirs, older flat installs and the duplicate Claude plugin. `hubs/impeccable/render.json` `mode: templates` still renders skill-v3.x raw templates. |
 | `aiforui` | compiled | 21 web/UI skills from `emilkowalski/skills` as `spokes/<name>/` (`write-swift`, `animate-expo` only on iOS hosts). Sibling `/slash` refs rewritten to spoke paths, impeccable ownership boundary, agent-browser guardrail replacing `fix-layout-shift`'s raw Playwright/Chromium launch. |
 | `nextjs-react` | compiled | `next-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns`, `tailwind-design-system`, `web-design-guidelines`. `shadcn` and `deploy-to-vercel` stay flat. |
 | `dbt` | compiled, repo-scoped | All 13 `dbt-labs/dbt-agent-skills` skills; `<SKILL_BASE_DIR>` pre-resolved from the repo root. Built to `dist/<profile>/repo-scoped/dbt/`; never global, never on Levelpic hosts. |
@@ -27,7 +27,7 @@ profiles/_deprecations.json  named groups of flat skills the hubs replace
 hubs/                     hub configs (descriptions, routing tables, patches, shims)
 build-hubs.mjs            deterministic builder -> dist/<profile>/ (+ BUILD.json content hashes)
 validate-hubs.mjs         Tier 1: build checks, plus --live host checks
-eval-routing.mjs          Tier 2: 20 routing prompts + 3 live 2-hop spoke loads (claude CLI)
+eval-routing.mjs          Tier 2: 20 routing prompts + 4 live 2-hop spoke/reference loads (claude CLI)
 census.mjs                skill counts per harness dir, Claude plugins, model-visible totals (--probe asks codex/claude)
 sync.sh, lib/sync.mjs     manifest-owned apply / rollback / status
 templates/                Layer 2: .claude/rules/<domain>.md and AGENTS.md pointers for Phase 3 repo PRs
@@ -68,4 +68,6 @@ Edit the `sha` in `sources.lock.json`, then `node build-hubs.mjs --profile mac-d
 
 ## Status
 
-Phase 1 (mac-dev) is rolled out: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 3/3 on Haiku and Sonnet. See `reports/mac-dev-rollout.md` for BEFORE/AFTER counts and the rollback path. Phase 2 (contabo-orca, herdr, levelpic-contabo) and Phase 3 (repo PRs: repo-scoped dbt, `.claude/rules`, AGENTS.md pointers) are not started.
+Phase 1 (mac-dev) is rolled out: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 3/3 on Haiku and Sonnet. See `reports/mac-dev-rollout.md` for BEFORE/AFTER counts and the rollback path.
+
+Phase 2 (2026-12-18): impeccable bumped to skill-v4.13.19 (herdr already ran 4.5.0, so the v3.1.1 pin would have downgraded it) and mac-dev re-synced: Tier 1 21/21, Tier 2 routing 20/20 and live 2-hop 4/4 on Haiku and Sonnet. herdr is rolled out (Tier 1 live 21/21). contabo-orca and levelpic-contabo are blocked on GitHub read access to this private repo. See `reports/remote-rollout.md`. Phase 3 (repo PRs: repo-scoped dbt, `.claude/rules`, AGENTS.md pointers) is not started.

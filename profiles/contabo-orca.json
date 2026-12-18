@@ -83,5 +83,5 @@
       "$HOME/.orca/claude-profiles/*/home"
     ]
   },
-  "phase": "2 (not yet rolled out; audit the host and adjust removal groups before the first sync)"
+  "phase": "2 (blocked 2026-12-18: user ubuntu cannot read this private repo, gh is fiannello-por; see reports/remote-rollout.md)"
 }
