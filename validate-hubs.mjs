@@ -422,15 +422,16 @@ function liveChecks() {
     return { problems, info: `${Object.keys(lockf.skills || {}).length} lock entries` };
   });
 
-  check('live:frontmatter-patches', 'Profile frontmatter patches applied (0-token setup utilities)', () => {
+  check('live:frontmatter-patches', 'Profile frontmatter patches applied (0-token setup utilities) to every patch target installed on this host', () => {
     const problems = [];
+    const absent = [];
     for (const [n, patch] of Object.entries(profile.frontmatterPatches || {})) {
       const f = path.join(store, n, 'SKILL.md');
-      if (!statSafe(f)) { problems.push(`${n} missing`); continue; }
+      if (!statSafe(f)) { absent.push(n); continue; } // nothing installed, nothing to make 0-token
       const { data } = parseSkillFile(fs.readFileSync(f, 'utf8'));
       for (const [k, v] of Object.entries(patch)) if (data[k] !== v) problems.push(`${n}: ${k}=${data[k]}`);
     }
-    return { problems };
+    return { problems, info: absent.length ? `not installed: ${absent.join(', ')}` : undefined };
   });
 }
 

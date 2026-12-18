@@ -76,9 +76,7 @@
       "impeccable@impeccable",
       "frontend-design@claude-plugins-official"
     ],
-    "mustStayEnabled": [
-      "superpowers@claude-plugins-official"
-    ],
+    "mustStayEnabled": [],
     "configDirGlobs": [
       "$HOME/.orca/claude-profiles/*/home"
     ]
