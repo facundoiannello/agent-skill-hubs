@@ -11,6 +11,7 @@ One canonical store per host (`~/.agents/skills/`), a few routed hubs instead of
 | `impeccable` | native | `pbakaus/impeccable` skill-v4.13.19: upstream's own harness-neutral `.agents/skills/impeccable` build, with its project-relative scripts path rewritten to `"$HOME/.agents/skills/impeccable/scripts"` so the engine launcher (`scripts/impeccable`, which downloads a checksum-verified binary into `~/.impeccable/bin/<version>/` on first use) runs from any cwd and every harness. Replaces the 20 stale v1 flat dirs, older flat installs and the duplicate Claude plugin. `hubs/impeccable/render.json` `mode: templates` still renders skill-v3.x raw templates. |
 | `aiforui` | compiled | 21 web/UI skills from `emilkowalski/skills` as `spokes/<name>/` (`write-swift`, `animate-expo` only on iOS hosts). Sibling `/slash` refs rewritten to spoke paths, impeccable ownership boundary, agent-browser guardrail replacing `fix-layout-shift`'s raw Playwright/Chromium launch. |
 | `nextjs-react` | compiled | `next-best-practices`, `vercel-react-best-practices`, `vercel-composition-patterns`, `tailwind-design-system`, `web-design-guidelines`. `shadcn` and `deploy-to-vercel` stay flat. |
+| `agent-browser` | local | Fleet Lightweight Browser Policy wrapper over `agent-browser` (`>=0.45.1`) + `lightpanda` (`1.0.10`): enforces Tier 0 HTTP (`curl`/`agent-browser read`) -> Tier 1 `--engine lightpanda` (~45-100 MB RAM) -> Tier 2 single shared `default` Chrome session with `tab new`/`tab close` and `batch` (never per-task `--session <name>`), auto-closed after 30s idle (`idleTimeout: "30s"`). |
 | `dbt` | compiled, repo-scoped | All 13 `dbt-labs/dbt-agent-skills` skills; `<SKILL_BASE_DIR>` pre-resolved from the repo root. Built to `dist/<profile>/repo-scoped/dbt/`; never global, never on Levelpic hosts. |
 | `/ui-research`, `/break-ui`, `/review-animations`, `/ask-emil` | 0-token shims | `disable-model-invocation: true` (Claude) plus `agents/openai.yaml` `allow_implicit_invocation: false` (Codex). Never `/prototype` (mattpocock/skills owns it). |
 
@@ -43,6 +44,12 @@ Node 18+ and git only. No npm install.
 ./sync.sh --profile mac-dev               # build, Tier 1, apply, Tier 1 --live
 ./sync.sh --status                        # managed entries and drift
 ./sync.sh --rollback latest               # undo the last sync (or --rollback <timestamp>)
+
+./setup-browser.sh                        # prune stale .pid/.sock, install agent-browser + lightpanda,
+                                          # configure 30s idle timeout, sync global rules, run smoke test
+./setup-browser.sh --verify-chrome        # also smoke-test Chrome single-session tab new/close + batch
+./setup-browser.sh --hygiene-only         # only prune dead/recycled .pid/.sock and orphan daemons
+./setup-browser.sh --check                # read-only drift check
 
 node validate-hubs.mjs --profile mac-dev --live
 node eval-routing.mjs --profile mac-dev --model haiku

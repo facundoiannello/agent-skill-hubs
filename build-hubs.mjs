@@ -348,6 +348,25 @@ function buildShims(profile, outRoot) {
   return res;
 }
 
+// ---------- local managed skills (e.g. agent-browser) ----------
+function renderLocalSkill(skillName, profile, outRoot) {
+  const srcDir = path.join(ROOT, 'hubs', skillName);
+  if (!fs.existsSync(path.join(srcDir, 'SKILL.md'))) die(`${skillName}: missing hubs/${skillName}/SKILL.md`);
+  const out = path.join(outRoot, 'skills', skillName);
+  const guardReason = profile.browserGuardrailReason || '';
+  for (const rel of listFiles(srcDir)) {
+    const abs = path.join(srcDir, rel);
+    const mode = fs.statSync(abs).mode & 0o777;
+    let buf = fs.readFileSync(abs);
+    if (isText(rel)) {
+      const text = buf.toString('utf8').replaceAll('<!--ash:guardrail-reason-->', guardReason);
+      buf = Buffer.from(text);
+    }
+    writeFile(path.join(out, rel), buf, mode);
+  }
+  return { name: skillName, kind: 'local', source: `hubs/${skillName}` };
+}
+
 // ---------- main ----------
 export function build(profileName, { outDir = path.join(ROOT, 'dist'), cacheDir = path.join(ROOT, '.cache/sources') } = {}) {
   const profile = readJson(path.join(ROOT, `profiles/${profileName}.json`));
@@ -357,7 +376,9 @@ export function build(profileName, { outDir = path.join(ROOT, 'dist'), cacheDir 
   const built = [];
   for (const hub of profile.hubs) {
     if ((profile.forbiddenHubs || []).includes(hub)) die(`profile ${profileName} forbids hub ${hub}`);
-    built.push(hub === 'impeccable' ? renderImpeccable(profile, cacheDir, outRoot) : compileHub(hub, profile, cacheDir, outRoot));
+    if (hub === 'impeccable') built.push(renderImpeccable(profile, cacheDir, outRoot));
+    else if (fs.existsSync(path.join(ROOT, `hubs/${hub}/hub.json`))) built.push(compileHub(hub, profile, cacheDir, outRoot));
+    else built.push(renderLocalSkill(hub, profile, outRoot));
   }
   for (const hub of Object.keys(profile.repoScopedHubs || {})) {
     if ((profile.forbiddenHubs || []).includes(hub)) die(`profile ${profileName} forbids hub ${hub}`);

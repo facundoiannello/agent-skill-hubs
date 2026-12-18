@@ -4,11 +4,11 @@
   "os": "darwin",
   "ios": false,
   "org": "point-of-rental",
-  "hubs": ["impeccable", "aiforui", "nextjs-react"],
+  "hubs": ["impeccable", "aiforui", "nextjs-react", "agent-browser"],
   "shims": ["ui-research", "break-ui", "review-animations", "ask-emil"],
   "repoScopedHubs": { "dbt": ["revops-data-platform"] },
   "forbiddenHubs": [],
-  "browserGuardrailReason": "This is a 16 GB Mac: at most 2 concurrent heavy workers, and agent-browser sessions auto-close after 2 minutes idle (AGENT_BROWSER_IDLE_TIMEOUT_MS=120000).",
+  "browserGuardrailReason": "This is a 16 GB Mac: at most 2 concurrent heavy workers, Lightpanda (--engine lightpanda) for non-visual DOM work, a single shared default Chrome session with tabs for visuals only (never per-task --session), and 30s idle auto-shutdown (idleTimeout: \"30s\", AGENT_BROWSER_IDLE_TIMEOUT_MS=30000).",
   "canonical": {
     "remove": ["impeccable-v1", "nextjs-dupes", "superseded-ui", "dbt-global", "mem0-global", "absorbed-by-aiforui", "absorbed-by-nextjs-react"]
   },

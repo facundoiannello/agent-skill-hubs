@@ -7,7 +7,8 @@
   "hubs": [
     "impeccable",
     "aiforui",
-    "nextjs-react"
+    "nextjs-react",
+    "agent-browser"
   ],
   "shims": [
     "ui-research",
@@ -19,7 +20,7 @@
   "forbiddenHubs": [
     "dbt"
   ],
-  "browserGuardrailReason": "Shared Linux server: one agent-browser session at a time, closed as soon as the step ends.",
+  "browserGuardrailReason": "Shared Linux server: Tier 1 Lightpanda (--engine lightpanda) for non-visual DOM work, one shared default Chrome session with tabs for visuals only (never per-task --session), and 30s idle auto-shutdown (idleTimeout: \"30s\", AGENT_BROWSER_IDLE_TIMEOUT_MS=30000).",
   "canonical": {
     "remove": [
       "impeccable-v1",

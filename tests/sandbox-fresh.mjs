@@ -59,7 +59,7 @@ let live = '';
 try { live = node('validate-hubs.mjs', ['--profile', profile, '--live']); } catch (e) { live = `${e.stdout || ''}${e.stderr || ''}`; }
 const tier1 = live.match(/Tier 1: (\d+)\/(\d+)/);
 ok('validate --live in sandbox', !!tier1 && tier1[1] === tier1[2], tier1 ? tier1[0] : live.slice(-300));
-ok('hubs installed and linked', ['impeccable', 'aiforui', 'nextjs-react'].every((n) => fs.existsSync(path.join(H, '.agents/skills', n, 'SKILL.md')) && fs.lstatSync(path.join(H, '.claude/skills', n)).isSymbolicLink()));
+ok('hubs installed and linked', ['impeccable', 'aiforui', 'nextjs-react', 'agent-browser'].every((n) => fs.existsSync(path.join(H, '.agents/skills', n, 'SKILL.md')) && fs.lstatSync(path.join(H, '.claude/skills', n)).isSymbolicLink()));
 ok('synced, .trash and per-bot skills untouched', fs.existsSync(path.join(H, '.claude/skills/synced/bucket/docs/SKILL.md')) && fs.existsSync(path.join(H, '.claude/skills/.trash/old')) && fs.existsSync(path.join(H, '.orca/bots/bot-b/skills/daily-report/SKILL.md')) && fs.readdirSync(path.join(H, '.orca/bots/bot-a/skills')).length === 0);
 ok('no Claude settings.json created', profile === 'levelpic-contabo' || !fs.existsSync(path.join(H, '.claude/settings.json')));
 const backupDir = fs.readdirSync(path.join(H, '.agents/.hub-backup'))[0];

@@ -242,6 +242,26 @@ function buildChecks(root, label) {
     }
     return { problems };
   });
+
+  check(`${label}:browser-policy`, 'agent-browser skill & templates/browser-policy.md enforce Tier 0 HTTP -> Tier 1 Lightpanda -> Tier 2 single default Chrome session + tabs + 30s timeout', () => {
+    const problems = [];
+    const ab = path.join(skillsRoot, 'agent-browser/SKILL.md');
+    if (!statSafe(ab)) return { problems: ['agent-browser/SKILL.md not built'] };
+    const t = fs.readFileSync(ab, 'utf8');
+    if (t.includes('<!--ash:')) problems.push('agent-browser/SKILL.md has unrendered <!--ash:...--> marker');
+    for (const req of ['--engine lightpanda', 'tab new', 'tab close', 'batch', 'AGENT_BROWSER_IDLE_TIMEOUT_MS=30000', 'idleTimeout: "30s"', '--session']) {
+      if (!t.includes(req)) problems.push(`agent-browser/SKILL.md missing "${req}"`);
+    }
+    const tpl = path.join(ROOT, 'templates/browser-policy.md');
+    if (!statSafe(tpl)) problems.push('templates/browser-policy.md missing');
+    else {
+      const pt = fs.readFileSync(tpl, 'utf8');
+      for (const req of ['<!-- BEGIN agent-skill-hubs:browser-policy -->', '<!-- END agent-skill-hubs:browser-policy -->', '--engine lightpanda', 'tab new', 'batch', 'AGENT_BROWSER_IDLE_TIMEOUT_MS=30000']) {
+        if (!pt.includes(req)) problems.push(`templates/browser-policy.md missing "${req}"`);
+      }
+    }
+    return { problems };
+  });
 }
 
 // ---------------- live host checks ----------------
