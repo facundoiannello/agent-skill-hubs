@@ -71,13 +71,57 @@ const isText = (f) => /\.(md|mdx|txt|json|ya?ml|js|mjs|cjs|ts|tsx|jsx|sh|py|css|
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const short = (sha) => sha.slice(0, 7);
 
-// ---------- impeccable (native v3.1.1 render) ----------
+// ---------- impeccable (native) ----------
+// skill-v4.x: upstream builds SKILL.src.md per harness (provider blocks, rule markers, degraded
+// references, Codex agent TOMLs) and commits each output. We take the harness-neutral `.agents`
+// output at the pinned SHA and rewrite its one project-relative scripts path to the $HOME-absolute
+// one, so the engine launcher runs from any cwd. Each rewrite rule must match (no silent drift).
+function insertBoundary(text, cfg) {
+  const { body } = splitFrontmatter(text);
+  const data = parseSkillFile(text, 'impeccable/SKILL.md').data;
+  data.description = cfg.description;
+  const firstPara = body.indexOf('\n## ');
+  const newBody = firstPara === -1 ? `${body}\n\n${cfg.boundary}` : `${body.slice(0, firstPara)}\n${cfg.boundary}${body.slice(firstPara)}`;
+  return `${dumpFrontmatter(data)}\n${newBody}`; // keep upstream key order; only description changes
+}
+
+function renderImpeccablePrebuilt(cfg, srcDir, lk, out) {
+  const skillDir = path.join(srcDir, lk.paths.prebuilt);
+  if (!fs.existsSync(path.join(skillDir, 'SKILL.md'))) die(`impeccable: no prebuilt SKILL.md at ${lk.paths.prebuilt}`);
+  const counts = Object.fromEntries(cfg.pathRewrites.map((r) => [r.from, 0]));
+  for (const rel of listFiles(skillDir)) {
+    const abs = path.join(skillDir, rel);
+    const mode = fs.statSync(abs).mode & 0o777;
+    let buf = fs.readFileSync(abs);
+    if (cfg.rewriteExts.includes(path.extname(rel))) {
+      let text = buf.toString('utf8');
+      for (const r of cfg.pathRewrites) {
+        const parts = text.split(r.from);
+        counts[r.from] += parts.length - 1;
+        text = parts.join(r.to);
+      }
+      if (rel === 'SKILL.md') text = insertBoundary(text, cfg);
+      buf = Buffer.from(text);
+    }
+    writeFile(path.join(out, rel), buf, mode);
+  }
+  for (const [from, n] of Object.entries(counts)) if (!n) die(`impeccable: path rewrite ${from} matched nothing (upstream drift)`);
+  return counts;
+}
+
 function renderImpeccable(profile, cacheDir, outRoot) {
   const cfg = readJson(path.join(ROOT, 'hubs/impeccable/render.json'));
   const srcDir = ensureSource(cfg.source, cacheDir, flag('--offline'));
   const lk = lock.sources[cfg.source];
-  const skillDir = path.join(srcDir, lk.paths.skill);
   const out = path.join(outRoot, 'skills/impeccable');
+  if (cfg.mode === 'prebuilt') {
+    renderImpeccablePrebuilt(cfg, srcDir, lk, out);
+    for (const f of cfg.copyRootFiles || []) writeFile(path.join(out, f), fs.readFileSync(path.join(srcDir, f)));
+    writeFile(path.join(out, 'UPSTREAM.md'), `# impeccable (rendered by agent-skill-hubs)\n\nSource: ${lk.repo}@${lk.sha} (${lk.ref}), upstream-built \`${lk.paths.prebuilt}/\` output.\nProject-relative scripts paths rewritten to ${cfg.pathRewrites.map((r) => r.to).join(', ')} so the engine launcher runs from any cwd and every harness.\nDescription tightened and an ownership boundary added (impeccable vs aiforui); everything else is upstream.\n`);
+    return { name: 'impeccable', kind: 'native', source: `${lk.repo}@${lk.sha}` };
+  }
+  // skill-v3.x: raw skill/ templates rendered with harness-neutral placeholders
+  const skillDir = path.join(srcDir, lk.paths.skill);
 
   // {{command_hint}}: command-metadata.json grouped by SKILL_CATEGORIES / CATEGORY_ORDER (parsed, not executed)
   const meta = readJson(path.join(skillDir, 'scripts/command-metadata.json'));
@@ -103,16 +147,7 @@ function renderImpeccable(profile, cacheDir, outRoot) {
     let buf = fs.readFileSync(abs);
     if (isText(rel)) {
       let text = render(buf.toString('utf8'), /\.md$/i.test(rel));
-      if (rel === 'SKILL.md') {
-        const { yaml, body } = splitFrontmatter(text);
-        const data = parseSkillFile(text, 'impeccable/SKILL.md').data;
-        data.description = cfg.description;
-        const firstPara = body.indexOf('\n## ');
-        const newBody = firstPara === -1 ? `${body}\n\n${cfg.boundary}` : `${body.slice(0, firstPara)}\n${cfg.boundary}${body.slice(firstPara)}`;
-        // keep upstream key order; only description changes
-        text = `${dumpFrontmatter(data)}\n${newBody}`;
-        void yaml;
-      }
+      if (rel === 'SKILL.md') text = insertBoundary(text, cfg);
       buf = Buffer.from(text);
     }
     writeFile(path.join(out, rel), buf, mode);

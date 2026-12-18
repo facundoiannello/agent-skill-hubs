@@ -5,10 +5,10 @@
     "impeccable": {
       "repo": "pbakaus/impeccable",
       "url": "https://github.com/pbakaus/impeccable.git",
-      "ref": "skill-v3.1.1",
-      "sha": "4af581e23f17d112d8f9d6b7a5b7ff37823494e1",
-      "date": "2026-05-14",
-      "paths": { "skill": "skill", "categories": "scripts/lib/sub-pages-data.js" },
+      "ref": "skill-v4.13.19",
+      "sha": "6df22262fda8ad18dafced5b4f5ab5c77c5250e3",
+      "date": "2026-12-16",
+      "paths": { "prebuilt": ".agents/skills/impeccable" },
       "license": "Apache-2.0"
     },
     "emil": {

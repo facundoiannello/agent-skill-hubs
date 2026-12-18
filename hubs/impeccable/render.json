@@ -1,6 +1,17 @@
 {
   "source": "impeccable",
-  "note": "Renders the raw pbakaus/impeccable skill/ templates once for the shared canonical store (~/.agents/skills), read by Claude Code, Codex and Antigravity alike. Placeholder values are harness-neutral; scripts_path is absolute via $HOME so every script works from any cwd (upstream's built output hardcodes project-relative .claude/skills/impeccable/scripts, which fails globally with MODULE_NOT_FOUND).",
+  "note": "skill-v4.x: renders upstream's own harness-neutral `.agents/skills/impeccable` build (the copy `npx skills` installs) for the shared canonical store (~/.agents/skills), read by Claude Code, Codex and Antigravity alike. Upstream bakes the project-relative `.agents/skills/impeccable/scripts` path into every command; pathRewrites makes it $HOME-absolute so the engine launcher runs from any cwd. Each rewrite must match at least once or the build fails. Set mode to \"templates\" (with paths.skill/categories in sources.lock.json and the placeholders below) to render skill-v3.x raw templates instead.",
+  "mode": "prebuilt",
+  "pathRewrites": [
+    {
+      "from": ".agents/skills/impeccable/scripts",
+      "to": "\"$HOME/.agents/skills/impeccable/scripts\""
+    }
+  ],
+  "rewriteExts": [
+    ".md",
+    ".toml"
+  ],
   "placeholders": {
     "scripts_path": "\"$HOME/.agents/skills/impeccable/scripts\"",
     "model": "the model",

@@ -148,7 +148,9 @@ function buildChecks(root, label) {
       for (const m of t.matchAll(/"\$HOME\/\.agents\/skills\/([a-z0-9-]+)\/scripts"\/([A-Za-z0-9_.-]+)/g)) {
         n++;
         const p = path.join(skillsRoot, m[1], 'scripts', m[2]);
-        if (!statSafe(p)) problems.push(`${rel(f)} -> ${m[1]}/scripts/${m[2]} missing`);
+        const s = statSafe(p);
+        if (!s) problems.push(`${rel(f)} -> ${m[1]}/scripts/${m[2]} missing`);
+        else if (!path.extname(p) && !(s.mode & 0o111)) problems.push(`${p} not executable`);
       }
       for (const m of t.matchAll(/"\$\(git rev-parse --show-toplevel\)\/\.agents\/skills\/([a-z0-9-]+)\/spokes\/([a-z0-9-]+)"\/(scripts\/[A-Za-z0-9_.-]+)/g)) {
         n++;
@@ -230,8 +232,13 @@ function buildChecks(root, label) {
     const imp = path.join(skillsRoot, 'impeccable/SKILL.md');
     if (statSafe(imp)) {
       const t = fs.readFileSync(imp, 'utf8');
-      if (!t.includes('node "$HOME/.agents/skills/impeccable/scripts"/load-context.mjs')) problems.push('impeccable: load-context path not $HOME-absolute');
+      const v4 = statSafe(path.join(skillsRoot, 'impeccable/scripts/impeccable'));
+      if (v4 && !t.includes('"$HOME/.agents/skills/impeccable/scripts"/impeccable')) problems.push('impeccable: engine launcher path not $HOME-absolute');
+      if (!v4 && !t.includes('node "$HOME/.agents/skills/impeccable/scripts"/load-context.mjs')) problems.push('impeccable: load-context path not $HOME-absolute');
       if (/\.claude\/skills\/impeccable\/scripts/.test(t)) problems.push('impeccable: project-relative .claude/skills path present');
+      for (const f of walk(path.join(skillsRoot, 'impeccable')).filter((x) => /\.(md|toml)$/.test(x))) {
+        if (/(^|[^/])\.agents\/skills\/impeccable\/scripts/m.test(fs.readFileSync(f, 'utf8').replaceAll('"$HOME/.agents/skills/impeccable/scripts"', ''))) problems.push(`${rel(f)}: project-relative .agents/skills/impeccable/scripts path`);
+      }
     }
     return { problems };
   });
@@ -356,14 +363,25 @@ function liveChecks() {
     return { problems, info: `${dirs.length} Claude config dirs` };
   });
 
-  check('live:scripts-any-cwd', 'impeccable scripts (load-context.mjs, live.mjs --help, pin.mjs) run from an unrelated cwd without MODULE_NOT_FOUND', () => {
+  check('live:scripts-any-cwd', 'impeccable scripts run from an unrelated cwd (v4: engine launcher `impeccable context` + `--help`; v3: load-context.mjs, live.mjs --help, pin.mjs without MODULE_NOT_FOUND)', () => {
     const problems = [];
     const scripts = path.join(store, 'impeccable/scripts');
     const tmp = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'ash-cwd-'));
-    const run = (file, a) => {
-      try { return { code: 0, out: execFileSync('node', [path.join(scripts, file), ...a], { cwd: tmp, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 20000 }) }; }
+    const exec = (cmd, a, timeout = 20000) => {
+      try { return { code: 0, out: execFileSync(cmd, a, { cwd: tmp, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout }) }; }
       catch (e) { return { code: e.status ?? 1, out: `${e.stdout || ''}${e.stderr || ''}` }; }
     };
+    if (statSafe(path.join(scripts, 'impeccable'))) {
+      // first run may download the pinned, checksum-verified engine into ~/.impeccable/bin/<version>/
+      const ctx = exec(path.join(scripts, 'impeccable'), ['context'], 180000);
+      if (ctx.code !== 0) problems.push(`impeccable context exit ${ctx.code}: ${ctx.out.slice(0, 200)}`);
+      else if (!/RESOLVED_CONTEXT|PRODUCT\.md/.test(ctx.out)) problems.push(`impeccable context printed no context directives: ${ctx.out.slice(0, 200)}`);
+      const help = exec(path.join(scripts, 'impeccable'), ['--help']);
+      if (help.code !== 0 || !/Usage: impeccable/.test(help.out)) problems.push(`impeccable --help exit ${help.code}: ${help.out.slice(0, 200)}`);
+      fs.rmSync(tmp, { recursive: true, force: true });
+      return { problems, info: `engine launcher, cwd=${tmp}` };
+    }
+    const run = (file, a) => exec('node', [path.join(scripts, file), ...a]);
     const lc = run('load-context.mjs', []);
     if (lc.code !== 0) problems.push(`load-context.mjs exit ${lc.code}: ${lc.out.slice(0, 200)}`);
     else { try { JSON.parse(lc.out); } catch { problems.push('load-context.mjs did not print JSON'); } }

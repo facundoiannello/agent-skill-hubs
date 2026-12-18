@@ -1,5 +1,5 @@
 {
-  "note": "Tier 2 routing eval. Run only when a hub description/routing table changes or a major model ships. 10 positive domain triggers, 5 impeccable-vs-aiforui disambiguations, 5 non-domain dormancy checks, plus 3 live 2-hop spoke-load smoke checks.",
+  "note": "Tier 2 routing eval. Run only when a hub description/routing table changes or a major model ships. 10 positive domain triggers, 5 impeccable-vs-aiforui disambiguations, 5 non-domain dormancy checks, plus 4 live 2-hop spoke/reference-load smoke checks.",
   "domainSkills": ["impeccable", "aiforui", "nextjs-react", "dbt", "ui-research", "break-ui", "review-animations", "ask-emil"],
   "cases": [
     { "id": "P01", "kind": "positive", "expect": "impeccable", "prompt": "The settings page feels cluttered: tighten the spacing, fix the type hierarchy and make the section headings scan better." },
@@ -26,6 +26,7 @@
   "live": [
     { "id": "L01", "expectSkill": "aiforui", "expectFile": "spokes/fix-layout-shift/SKILL.md", "prompt": "The hero headline on our marketing site jumps when the web font finishes loading (CLS 0.25). Fix the layout shift." },
     { "id": "L02", "expectSkill": "nextjs-react", "expectFile": "spokes/next-best-practices/SKILL.md", "prompt": "Fix a hydration mismatch in a Next.js App Router page that renders new Date().toLocaleString() during render." },
-    { "id": "L03", "expectSkill": "dbt", "expectFile": "spokes/adding-dbt-unit-test/SKILL.md", "context": "revops-data-platform", "prompt": "Add a dbt unit test for the stg_orders model that mocks its upstream source rows." }
+    { "id": "L03", "expectSkill": "dbt", "expectFile": "spokes/adding-dbt-unit-test/SKILL.md", "context": "revops-data-platform", "prompt": "Add a dbt unit test for the stg_orders model that mocks its upstream source rows." },
+    { "id": "L04", "expectSkill": "impeccable", "expectFile": "reference/audit.md", "prompt": "Audit our pricing page (pricing.html) for accessibility, color contrast and responsive problems and give me a prioritized fix list." }
   ]
 }

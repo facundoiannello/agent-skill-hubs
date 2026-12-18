@@ -7,8 +7,8 @@
 // Routing (20 prompts): the model sees the host's live model-visible skill catalog (name + description, as
 // Claude Code lists it: ~/.claude/skills entries without disable-model-invocation + enabled plugin skills;
 // "revops-data-platform" cases add the repo-scoped dbt hub) and must name the ONE skill it would load first.
-// Live 2-hop (3 checks): a real headless Claude Code session (read-only tools, hooks off) must load the hub
-// (hop 1: Skill tool or Read of the hub SKILL.md) and then Read the expected spoke file (hop 2).
+// Live 2-hop (4 checks): a real headless Claude Code session (read-only tools, hooks off) must load the hub
+// (hop 1: Skill tool or Read of the hub SKILL.md) and then Read the expected spoke/reference file (hop 2).
 // Uses the local `claude` CLI (subscription auth); no npm deps.
 import fs from 'node:fs';
 import path from 'node:path';

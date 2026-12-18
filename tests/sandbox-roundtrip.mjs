@@ -50,6 +50,7 @@ function treeHash(dir) {
     for (const n of fs.readdirSync(d).sort()) {
       if (rel === '' && n === '.agents') { walk(path.join(d, n), n); continue; }
       if (rel === '.agents' && n === '.hub-backup') continue; // the backup itself is expected to remain
+      if (rel === '' && n === '.impeccable') continue; // impeccable engine runtime state (update/staleness checks) written by the live launcher check, not by sync
       const p = path.join(d, n), r = rel ? `${rel}/${n}` : n;
       const l = fs.lstatSync(p);
       if (l.isSymbolicLink()) h.update(`L ${r} -> ${fs.readlinkSync(p)}\n`);
@@ -61,7 +62,10 @@ function treeHash(dir) {
   return h.digest('hex');
 }
 
-const env = { ...process.env, ASH_HOME: H, HOME: H };
+// impeccable v4's engine launcher caches its checksum-verified binary under $IMPECCABLE_HOME (default ~/.impeccable).
+// That is the skill's own runtime cache, not sync state, so keep it outside the sandbox being compared.
+const ENGINE_HOME = fs.mkdtempSync(path.join(fs.realpathSync('/tmp'), 'ash-engine-'));
+const env = { ...process.env, ASH_HOME: H, HOME: H, IMPECCABLE_HOME: ENGINE_HOME };
 const node = (script, a) => execFileSync('node', [path.join(ROOT, script), ...a], { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const before = treeHash(H);
 const results = [];
@@ -88,6 +92,7 @@ node('lib/sync.mjs', ['rollback', '--backup', backupDir]);
 const after = treeHash(H);
 ok('rollback restores BEFORE byte-for-byte', after === before, `${before.slice(0, 12)} vs ${after.slice(0, 12)}`);
 
+fs.rmSync(ENGINE_HOME, { recursive: true, force: true });
 if (!args.includes('--keep')) fs.rmSync(H, { recursive: true, force: true });
 else console.log(`sandbox kept at ${H}`);
 const passed = results.filter((r) => r.pass).length;
