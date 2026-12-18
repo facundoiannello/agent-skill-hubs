@@ -27,6 +27,6 @@
     { "id": "L01", "expectSkill": "aiforui", "expectFile": "spokes/fix-layout-shift/SKILL.md", "prompt": "The hero headline on our marketing site jumps when the web font finishes loading (CLS 0.25). Fix the layout shift." },
     { "id": "L02", "expectSkill": "nextjs-react", "expectFile": "spokes/next-best-practices/SKILL.md", "prompt": "Fix a hydration mismatch in a Next.js App Router page that renders new Date().toLocaleString() during render." },
     { "id": "L03", "expectSkill": "dbt", "expectFile": "spokes/adding-dbt-unit-test/SKILL.md", "context": "revops-data-platform", "prompt": "Add a dbt unit test for the stg_orders model that mocks its upstream source rows." },
-    { "id": "L04", "expectSkill": "impeccable", "expectFile": "reference/audit.md", "prompt": "Audit our pricing page (pricing.html) for accessibility, color contrast and responsive problems and give me a prioritized fix list." }
+    { "id": "L04", "expectSkill": "impeccable", "expectFile": "reference/typeset.md", "prompt": "The typography on our pricing page (pricing.html) feels generic: improve the font pairing, type scale and heading hierarchy." }
   ]
 }

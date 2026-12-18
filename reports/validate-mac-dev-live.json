@@ -1,10 +1,10 @@
 {
   "profile": "mac-dev",
   "live": true,
-  "at": "2026-12-17T22:08:05.639Z",
+  "at": "2026-12-18T01:17:15.928Z",
   "passed": 21,
   "total": 21,
-  "ms": 217,
+  "ms": 268,
   "checks": [
     {
       "id": "build:frontmatter",
@@ -12,15 +12,15 @@
       "pass": true,
       "problems": [],
       "info": "8 entries",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "build:placeholders",
       "title": "Zero unrendered {{placeholder}} tokens (regex \\{\\{[a-z][a-z0-9_]*\\}\\}, JSX-safe) and zero <SKILL_BASE_DIR>",
       "pass": true,
       "problems": [],
-      "info": "282 text files scanned",
-      "ms": 8
+      "info": "286 text files scanned",
+      "ms": 18
     },
     {
       "id": "build:no-nested-skill-frontmatter",
@@ -28,7 +28,7 @@
       "pass": true,
       "problems": [],
       "info": "39 nested SKILL.md files",
-      "ms": 2
+      "ms": 4
     },
     {
       "id": "build:router-paths",
@@ -36,7 +36,7 @@
       "pass": true,
       "problems": [],
       "info": "52 router paths",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "build:spoke-links",
@@ -44,15 +44,15 @@
       "pass": true,
       "problems": [],
       "info": "123 relative refs",
-      "ms": 7
+      "ms": 11
     },
     {
       "id": "build:script-paths",
       "title": "Every script path the hubs tell agents to run exists (impeccable $HOME scripts, dbt repo-scoped scripts) and shell scripts are executable",
       "pass": true,
       "problems": [],
-      "info": "26 script refs",
-      "ms": 7
+      "info": "99 script refs",
+      "ms": 13
     },
     {
       "id": "build:collisions",
@@ -68,7 +68,7 @@
       "pass": true,
       "problems": [],
       "info": "spokes=21 RECIPES.md=2 CATALOG.md=2",
-      "ms": 5
+      "ms": 7
     },
     {
       "id": "build:shims",
@@ -84,15 +84,15 @@
       "pass": true,
       "problems": [],
       "info": "",
-      "ms": 0
+      "ms": 4
     },
     {
       "id": "live:manifest",
       "title": "Hub manifest present; every managed entry installed and byte-identical to the build (no drift)",
       "pass": true,
       "problems": [],
-      "info": "7 managed entries, 223 files verified",
-      "ms": 24
+      "info": "7 managed entries, 230 files verified",
+      "ms": 15
     },
     {
       "id": "live:frontmatter",
@@ -100,15 +100,15 @@
       "pass": true,
       "problems": [],
       "info": "42 skills",
-      "ms": 11
+      "ms": 6
     },
     {
       "id": "live:placeholders",
       "title": "Zero unrendered {{placeholder}} tokens across managed entries in the live store",
       "pass": true,
       "problems": [],
-      "info": "220 files",
-      "ms": 7
+      "info": "224 files",
+      "ms": 13
     },
     {
       "id": "live:stale-dirs",
@@ -132,15 +132,15 @@
       "pass": true,
       "problems": [],
       "info": "7 Claude config dirs",
-      "ms": 19
+      "ms": 17
     },
     {
       "id": "live:scripts-any-cwd",
-      "title": "impeccable scripts (load-context.mjs, live.mjs --help, pin.mjs) run from an unrelated cwd without MODULE_NOT_FOUND",
+      "title": "impeccable scripts run from an unrelated cwd (v4: engine launcher `impeccable context` + `--help`; v3: load-context.mjs, live.mjs --help, pin.mjs without MODULE_NOT_FOUND)",
       "pass": true,
       "problems": [],
-      "info": "cwd=/private/tmp/ash-cwd-3Jpofc",
-      "ms": 114
+      "info": "engine launcher, cwd=/private/tmp/ash-cwd-vktV63",
+      "ms": 140
     },
     {
       "id": "live:protected",
@@ -148,7 +148,7 @@
       "pass": true,
       "problems": [],
       "info": "14 protected paths",
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "live:scope",
@@ -164,7 +164,7 @@
       "pass": true,
       "problems": [],
       "info": "30 lock entries",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "live:frontmatter-patches",
@@ -172,7 +172,7 @@
       "pass": true,
       "problems": [],
       "info": "",
-      "ms": 0
+      "ms": 1
     }
   ]
 }

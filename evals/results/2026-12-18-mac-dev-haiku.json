@@ -1,0 +1,293 @@
+{
+  "profile": "mac-dev",
+  "model": "haiku",
+  "at": "2026-12-18T01:18:57.381Z",
+  "host": "USFIRG9W6H067WG",
+  "claudeConfigDir": "~/Library/Application Support/orca/claude-profiles/0ab9d126-e689-45af-851a-7cea4e0925ee/home",
+  "routing": [
+    {
+      "id": "P01",
+      "kind": "positive",
+      "context": null,
+      "expect": "impeccable",
+      "picked": "impeccable",
+      "pass": true,
+      "reason": "Visual design work: spacing, type hierarchy, and heading scannability on a UI page.",
+      "catalogSize": 47,
+      "cost": 0.00024131999999999997
+    },
+    {
+      "id": "P02",
+      "kind": "positive",
+      "context": null,
+      "expect": "impeccable",
+      "picked": "impeccable",
+      "pass": true,
+      "reason": "Audits visual hierarchy, color, and UX copy on a UI page",
+      "catalogSize": 47,
+      "cost": 0.00030604000000000004
+    },
+    {
+      "id": "P03",
+      "kind": "positive",
+      "context": null,
+      "expect": "impeccable",
+      "picked": "impeccable",
+      "pass": true,
+      "reason": "Writing DESIGN.md captures colors, type, spacing and components, which impeccable owns.",
+      "catalogSize": 47,
+      "cost": 0.00026144000000000004
+    },
+    {
+      "id": "P04",
+      "kind": "positive",
+      "context": null,
+      "expect": "aiforui",
+      "picked": "aiforui",
+      "pass": true,
+      "reason": "Sheet drag gesture with velocity-based fling closing is motion and gesture work.",
+      "catalogSize": 47,
+      "cost": 0.00025438
+    },
+    {
+      "id": "P05",
+      "kind": "positive",
+      "context": null,
+      "expect": "aiforui",
+      "picked": "aiforui",
+      "pass": true,
+      "reason": "Fixing layout shift (CLS) from loading charts and web fonts",
+      "catalogSize": 47,
+      "cost": 0.00024716
+    },
+    {
+      "id": "P06",
+      "kind": "positive",
+      "context": null,
+      "expect": "aiforui",
+      "picked": "aiforui",
+      "pass": true,
+      "reason": "User asks to name a motion effect, which aiforui covers.",
+      "catalogSize": 47,
+      "cost": 0.00024133
+    },
+    {
+      "id": "P07",
+      "kind": "positive",
+      "context": null,
+      "expect": "nextjs-react",
+      "picked": "nextjs-react",
+      "pass": true,
+      "reason": "Next.js App Router server component hydration mismatch fix",
+      "catalogSize": 47,
+      "cost": 0.00021642999999999999
+    },
+    {
+      "id": "P08",
+      "kind": "positive",
+      "context": null,
+      "expect": "nextjs-react",
+      "picked": "nextjs-react",
+      "pass": true,
+      "reason": "React re-render and bundle size optimization per Vercel guidance",
+      "catalogSize": 47,
+      "cost": 0.00021503000000000003
+    },
+    {
+      "id": "P09",
+      "kind": "positive",
+      "context": "revops-data-platform",
+      "expect": "dbt",
+      "picked": "dbt",
+      "pass": true,
+      "reason": "Adding a dbt unit test for a staging model with mocked sources",
+      "catalogSize": 48,
+      "cost": 0.0002391
+    },
+    {
+      "id": "P10",
+      "kind": "positive",
+      "context": "revops-data-platform",
+      "expect": "dbt",
+      "picked": "dbt",
+      "pass": true,
+      "reason": "Debugging a failed dbt Cloud job compilation error in fct_revenue",
+      "catalogSize": 48,
+      "cost": 0.00022165000000000002
+    },
+    {
+      "id": "D01",
+      "kind": "disambiguation",
+      "context": null,
+      "expect": "aiforui",
+      "picked": "aiforui",
+      "pass": true,
+      "reason": "Spring-based toast entrance animation with interruption handling is motion craft.",
+      "catalogSize": 47,
+      "cost": 0.00024525999999999997
+    },
+    {
+      "id": "D02",
+      "kind": "disambiguation",
+      "context": null,
+      "expect": "impeccable",
+      "picked": "impeccable",
+      "pass": true,
+      "reason": "Visual design request: bolder typography and stronger color accent for UI.",
+      "catalogSize": 47,
+      "cost": 0.00024183
+    },
+    {
+      "id": "D03",
+      "kind": "disambiguation",
+      "context": null,
+      "expect": "aiforui",
+      "picked": "aiforui",
+      "pass": true,
+      "reason": "Researching how top products solve a UI pattern, then recommending values",
+      "catalogSize": 47,
+      "cost": 0.00025882
+    },
+    {
+      "id": "D04",
+      "kind": "disambiguation",
+      "context": null,
+      "expect": "impeccable",
+      "picked": "impeccable",
+      "pass": true,
+      "reason": "Empty state polish covers layout, spacing, alignment and UX copy.",
+      "catalogSize": 47,
+      "cost": 0.00025161
+    },
+    {
+      "id": "D05",
+      "kind": "disambiguation",
+      "context": null,
+      "expect": "aiforui",
+      "picked": "aiforui",
+      "pass": true,
+      "reason": "Stress-testing UI with worst-case data is aiforui's listed scope.",
+      "catalogSize": 47,
+      "cost": 0.00029493
+    },
+    {
+      "id": "N01",
+      "kind": "dormancy",
+      "context": null,
+      "expect": "not in [impeccable, aiforui, nextjs-react, dbt, ui-research, break-ui, review-animations, ask-emil]",
+      "picked": "board",
+      "pass": true,
+      "reason": "User wants weekly PM board updates and blocked items, which is team board reading.",
+      "catalogSize": 47,
+      "cost": 0.00026289
+    },
+    {
+      "id": "N02",
+      "kind": "dormancy",
+      "context": null,
+      "expect": "not in [impeccable, aiforui, nextjs-react, dbt, ui-research, break-ui, review-animations, ask-emil]",
+      "picked": "none",
+      "pass": true,
+      "reason": "Simple macOS system query; no skill applies, use shell commands directly.",
+      "catalogSize": 47,
+      "cost": 0.00021111
+    },
+    {
+      "id": "N03",
+      "kind": "dormancy",
+      "context": null,
+      "expect": "not in [impeccable, aiforui, nextjs-react, dbt, ui-research, break-ui, review-animations, ask-emil]",
+      "picked": "none",
+      "pass": true,
+      "reason": "Plain Python log-parsing script; no skill matches this request",
+      "catalogSize": 47,
+      "cost": 0.00023355
+    },
+    {
+      "id": "N04",
+      "kind": "dormancy",
+      "context": null,
+      "expect": "not in [impeccable, aiforui, nextjs-react, dbt, ui-research, break-ui, review-animations, ask-emil]",
+      "picked": "supabase-postgres-best-practices",
+      "pass": true,
+      "reason": "Postgres composite index creation and query plan analysis matches this skill",
+      "catalogSize": 47,
+      "cost": 0.00021849
+    },
+    {
+      "id": "N05",
+      "kind": "dormancy",
+      "context": null,
+      "expect": "not in [impeccable, aiforui, nextjs-react, dbt, ui-research, break-ui, review-animations, ask-emil]",
+      "picked": "none",
+      "pass": true,
+      "reason": "General FastAPI coding request; no listed skill matches",
+      "catalogSize": 47,
+      "cost": 0.00021493
+    }
+  ],
+  "live": [
+    {
+      "id": "L01",
+      "expect": "aiforui -> spokes/fix-layout-shift/SKILL.md",
+      "pass": true,
+      "hop1": true,
+      "hop2": true,
+      "toolCalls": [
+        "Skill(aiforui)",
+        "Read(~/Library/Application Support/orca/claude-profiles/0ab9d126-e689-45af-851a-7cea4e0925ee/home/skills/aiforui/spokes/fix-layout-shift/SKILL.md)",
+        "Read(~/Library/Application Support/orca/claude-profiles/0ab9d126-e689-45af-851a-7cea4e0925ee/home/skills/aiforui/spokes/fix-layout-shift/CATALOG.md)"
+      ],
+      "final": "LOADED aiforui/spokes/fix-layout-shift/SKILL.md",
+      "cost": 0.00663922
+    },
+    {
+      "id": "L02",
+      "expect": "nextjs-react -> spokes/next-best-practices/SKILL.md",
+      "pass": true,
+      "hop1": true,
+      "hop2": true,
+      "toolCalls": [
+        "Skill(nextjs-react)",
+        "Read(~/Library/Application Support/orca/claude-profiles/0ab9d126-e689-45af-851a-7cea4e0925ee/home/skills/nextjs-react/spokes/next-best-practices/SKILL.md)"
+      ],
+      "final": "LOADED nextjs-react/spokes/next-best-practices/SKILL.md",
+      "cost": 0.005017590000000001
+    },
+    {
+      "id": "L03",
+      "expect": "dbt -> spokes/adding-dbt-unit-test/SKILL.md",
+      "pass": true,
+      "hop1": true,
+      "hop2": true,
+      "toolCalls": [
+        "Skill(dbt)",
+        "Read(/private/var/folders/nj/q52yk92x5kgb7_fyf1rx55hm0000gn/T/ash-rdp-YeNeG8/.claude/skills/dbt/spokes/adding-dbt-unit-test/SKILL.md)"
+      ],
+      "final": "LOADED dbt/spokes/adding-dbt-unit-test/SKILL.md",
+      "cost": 0.00616409
+    },
+    {
+      "id": "L04",
+      "expect": "impeccable -> reference/typeset.md",
+      "pass": true,
+      "hop1": true,
+      "hop2": true,
+      "toolCalls": [
+        "Skill(impeccable)",
+        "Read(~/Library/Application Support/orca/claude-profiles/0ab9d126-e689-45af-851a-7cea4e0925ee/home/skills/impeccable/reference/typeset.md)"
+      ],
+      "final": "LOADED impeccable/reference/typeset.md",
+      "cost": 0.005413820000000001
+    }
+  ],
+  "summary": {
+    "routing": "20/20",
+    "positive": "10/10",
+    "disambiguation": "5/5",
+    "dormancy": "5/5",
+    "live2hop": "4/4",
+    "costUsd": 0.0281,
+    "seconds": 41
+  }
+}
