@@ -367,6 +367,53 @@ function renderLocalSkill(skillName, profile, outRoot) {
   return { name: skillName, kind: 'local', source: `hubs/${skillName}` };
 }
 
+// ---------- upstream flat skill packs (e.g. repo-best-practices) ----------
+function renderSkillPack(packName, profile, cacheDir, outRoot) {
+  const cfg = readJson(path.join(ROOT, `hubs/${packName}/pack.json`));
+  const srcDir = ensureSource(cfg.source, cacheDir, flag('--offline'));
+  const lk = lock.sources[cfg.source];
+  const entries = [];
+  for (const skillName of cfg.skills || []) {
+    const relSkillPath = lk.paths?.skills?.[skillName] || `skills/${skillName}`;
+    const skillSrc = path.join(srcDir, relSkillPath);
+    const skillMdPath = path.join(skillSrc, 'SKILL.md');
+    if (!fs.existsSync(skillMdPath)) die(`${packName}: missing ${relSkillPath}/SKILL.md`);
+    const out = path.join(outRoot, 'skills', skillName);
+    for (const rel of listFiles(skillSrc)) {
+      const abs = path.join(skillSrc, rel);
+      const mode = fs.statSync(abs).mode & 0o777;
+      writeFile(path.join(out, rel), fs.readFileSync(abs), mode);
+    }
+    const bundledStandards = [];
+    if (cfg.bundleReferencedStandards) {
+      const skillText = fs.readFileSync(skillMdPath, 'utf8');
+      const stdRoot = path.join(srcDir, lk.paths?.standards || 'standards');
+      const refs = [...new Set([...skillText.matchAll(/`(standards\/[A-Za-z0-9_.-]+\.md)`/g)].map((m) => m[1]))].sort();
+      for (const ref of refs) {
+        const base = ref.slice('standards/'.length);
+        const abs = path.join(stdRoot, base);
+        if (!fs.existsSync(abs)) die(`${packName}/${skillName}: referenced ${ref} missing in upstream`);
+        writeFile(path.join(out, ref), fs.readFileSync(abs));
+        bundledStandards.push(ref);
+      }
+    }
+    for (const f of cfg.copyRootFiles || []) {
+      const abs = path.join(srcDir, f);
+      if (fs.existsSync(abs)) writeFile(path.join(out, f), fs.readFileSync(abs));
+    }
+    const up = [
+      `# ${skillName} (packaged by agent-skill-hubs)`,
+      '',
+      `Source: ${lk.repo}@${lk.sha} (${lk.ref}), \`${relSkillPath}/\`, license: ${lk.license}.`,
+      ...(bundledStandards.length ? ['', 'Bundled standards:', ...bundledStandards.map((s) => `- \`${s}\``)] : []),
+      '',
+    ].join('\n');
+    writeFile(path.join(out, 'UPSTREAM.md'), up);
+    entries.push({ name: skillName, kind: 'skill', pack: packName, source: `${lk.repo}@${lk.sha}`, ...(bundledStandards.length ? { standards: bundledStandards } : {}) });
+  }
+  return entries;
+}
+
 // ---------- main ----------
 export function build(profileName, { outDir = path.join(ROOT, 'dist'), cacheDir = path.join(ROOT, '.cache/sources') } = {}) {
   const profile = readJson(path.join(ROOT, `profiles/${profileName}.json`));
@@ -379,6 +426,10 @@ export function build(profileName, { outDir = path.join(ROOT, 'dist'), cacheDir 
     if (hub === 'impeccable') built.push(renderImpeccable(profile, cacheDir, outRoot));
     else if (fs.existsSync(path.join(ROOT, `hubs/${hub}/hub.json`))) built.push(compileHub(hub, profile, cacheDir, outRoot));
     else built.push(renderLocalSkill(hub, profile, outRoot));
+  }
+  for (const pack of profile.skillPacks || []) {
+    if ((profile.forbiddenHubs || []).includes(pack)) die(`profile ${profileName} forbids skill pack ${pack}`);
+    built.push(...renderSkillPack(pack, profile, cacheDir, outRoot));
   }
   for (const hub of Object.keys(profile.repoScopedHubs || {})) {
     if ((profile.forbiddenHubs || []).includes(hub)) die(`profile ${profileName} forbids hub ${hub}`);

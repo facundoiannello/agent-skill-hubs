@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseSkillFile, splitFrontmatter } from './lib/frontmatter.mjs';
 import { HOME, HARNESS_DIRS, isProtected, listSkillDir, lstatSafe, statSafe, readJson, claudeConfigDirs, enabledPluginSkills } from './lib/skills.mjs';
+import { loadRuleTemplate, orcaRootsForPlatform } from './lib/global-rules.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -24,6 +25,14 @@ const deps = readJson(path.join(ROOT, 'profiles/_deprecations.json')).groups;
 const expand = (p) => p.replace(/^\$HOME/, HOME).replace(/^~/, HOME);
 
 const PLACEHOLDER = /\{\{[a-z][a-z0-9_]*\}\}/g;
+// Documented literal template variables in upstream standards docs (not unrendered build placeholders)
+const DOC_PLACEHOLDER_ALLOWLIST = new Set(['{{rollback_sha}}']);
+function findUnrenderedPlaceholders(filePath, text) {
+  const m = text.match(PLACEHOLDER);
+  if (!m) return [];
+  const inStandards = filePath.includes(`${path.sep}standards${path.sep}`);
+  return [...new Set(m)].filter((tok) => !(inStandards && DOC_PLACEHOLDER_ALLOWLIST.has(tok)));
+}
 const checks = [];
 function check(id, title, fn) {
   const t0 = Date.now();
@@ -81,8 +90,8 @@ function buildChecks(root, label) {
     for (const f of allFiles.filter(isText)) {
       scanned++;
       const t = fs.readFileSync(f, 'utf8');
-      const m = t.match(PLACEHOLDER);
-      if (m) problems.push(`${rel(f)}: ${[...new Set(m)].join(' ')}`);
+      const m = findUnrenderedPlaceholders(f, t);
+      if (m.length) problems.push(`${rel(f)}: ${m.join(' ')}`);
       if (t.includes('<SKILL_BASE_DIR>')) problems.push(`${rel(f)}: <SKILL_BASE_DIR>`);
     }
     return { problems, info: `${scanned} text files scanned` };
@@ -262,6 +271,34 @@ function buildChecks(root, label) {
     }
     return { problems };
   });
+
+  if ((profile.skillPacks || []).includes('repo-best-practices')) {
+    check(`${label}:repo-best-practices`, 'repo-best-practices pack: all 5 rbp-* skills built (<100 lines, bundled standards resolve) & templates/rbp-routing.md concise and complete', () => {
+      const problems = [];
+      const expected = ['rbp-new-repo', 'rbp-ui', 'rbp-ci', 'rbp-alerts', 'rbp-agent-surface'];
+      let stdRefs = 0;
+      for (const name of expected) {
+        const sm = path.join(skillsRoot, name, 'SKILL.md');
+        if (!statSafe(sm)) { problems.push(`${name}/SKILL.md not built`); continue; }
+        const t = fs.readFileSync(sm, 'utf8');
+        const lines = t.split('\n').length;
+        if (lines >= 100) problems.push(`${name}/SKILL.md has ${lines} lines (>= 100)`);
+        for (const m of t.matchAll(/`(standards\/[A-Za-z0-9_.-]+\.md)`/g)) {
+          stdRefs++;
+          if (!statSafe(path.join(skillsRoot, name, m[1]))) problems.push(`${name}: referenced ${m[1]} missing`);
+        }
+      }
+      try {
+        const rule = loadRuleTemplate(ROOT, 'rbp-routing');
+        const lines = rule.fullBlock.split('\n').length;
+        if (lines > 10) problems.push(`templates/rbp-routing.md is ${lines} lines (expected <= 10)`);
+        for (const name of expected) if (!rule.innerBody.includes(`\`${name}\``)) problems.push(`templates/rbp-routing.md missing \`${name}\``);
+      } catch (e) {
+        problems.push(e.message);
+      }
+      return { problems, info: `${expected.length} skills, ${stdRefs} bundled standards refs` };
+    });
+  }
 }
 
 // ---------------- live host checks ----------------
@@ -303,8 +340,8 @@ function liveChecks() {
     for (const name of Object.keys(manifest?.managed || {})) {
       for (const f of walk(path.join(store, name)).filter(isText)) {
         n++;
-        const m = fs.readFileSync(f, 'utf8').match(PLACEHOLDER);
-        if (m) problems.push(`${rel(f)}: ${[...new Set(m)].join(' ')}`);
+        const m = findUnrenderedPlaceholders(f, fs.readFileSync(f, 'utf8'));
+        if (m.length) problems.push(`${rel(f)}: ${m.join(' ')}`);
       }
     }
     return { problems, info: `${n} files` };
@@ -453,6 +490,35 @@ function liveChecks() {
     }
     return { problems, info: absent.length ? `not installed: ${absent.join(', ')}` : undefined };
   });
+
+  if ((profile.globalRules || []).length) {
+    check('live:global-rules', 'Global routing rules synced to Claude, Codex and Antigravity without breaking existing browser-policy markers', () => {
+      const problems = [];
+      const rules = profile.globalRules.map((name) => loadRuleTemplate(ROOT, name));
+      const platform = process.env.ASH_PLATFORM || profile.os || process.platform;
+      const targets = [
+        path.join(HOME, '.claude/CLAUDE.md'),
+        path.join(HOME, '.codex/AGENTS.md'),
+        path.join(HOME, '.gemini/GEMINI.md'),
+      ];
+      for (const orcaRoot of orcaRootsForPlatform(HOME, platform)) {
+        const agyMd = path.join(orcaRoot, 'antigravity-agy-chat/GEMINI.md');
+        const l = lstatSafe(agyMd);
+        if (l && !l.isSymbolicLink()) targets.push(agyMd);
+      }
+      for (const t of targets) {
+        if (!statSafe(t)) { problems.push(`${rel(t)} missing`); continue; }
+        const text = fs.readFileSync(t, 'utf8');
+        for (const r of rules) {
+          if (!text.includes(r.fullBlock)) problems.push(`${rel(t)} missing exact ${r.name} block`);
+        }
+        const hasBpBegin = text.includes('<!-- BEGIN agent-skill-hubs:browser-policy -->');
+        const hasBpEnd = text.includes('<!-- END agent-skill-hubs:browser-policy -->');
+        if (hasBpBegin !== hasBpEnd) problems.push(`${rel(t)} has unbalanced browser-policy markers`);
+      }
+      return { problems, info: `${rules.length} rule(s) across ${targets.length} file(s)` };
+    });
+  }
 }
 
 import crypto from 'node:crypto';

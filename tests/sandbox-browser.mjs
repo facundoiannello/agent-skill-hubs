@@ -29,11 +29,14 @@ function runSandbox(platform) {
   w('.agent-browser/orphan-only.sock', '');
   w('.agent-browser/config.json', JSON.stringify({ idleTimeoutMs: 120000, engine: 'lightpanda', plugins: { vault: 'keep-me' } }, null, 2));
 
+  const existingRbp = fs.readFileSync(path.join(ROOT, 'templates/rbp-routing.md'), 'utf8').trim();
   w('.claude/CLAUDE.md', [
     '# Global instructions',
     '',
     '- Keep plain text, no blockquotes.',
     '- For browser QA, screenshots, or DOM checks, use `agent-browser` (`open`, `screenshot`, `eval`, `close`; `AGENT_BROWSER_IDLE_TIMEOUT_MS=120000` is set globally so idle sessions auto-close after 2m). Never spawn raw `Google Chrome --headless` or `--remote-debugging-port` directly. (User, 2026-12-16.)',
+    '',
+    existingRbp,
     '',
   ].join('\n'));
   w('.agents/skills/agent-browser/SKILL.md', '---\nname: agent-browser\ndescription: test\n---\n');
@@ -66,8 +69,8 @@ function runSandbox(platform) {
       cfg.idleTimeout === '30s' && cfg.maxSessions === 2 && cfg.session === 'default' && !('idleTimeoutMs' in cfg) && !('engine' in cfg) && cfg.plugins?.vault === 'keep-me');
 
     const claudeText = fs.readFileSync(path.join(H, '.claude/CLAUDE.md'), 'utf8');
-    ok(`${platform}: CLAUDE.md preserves user rules, removes legacy 120000 bullet, adds policy`,
-      claudeText.includes('Keep plain text, no blockquotes.') && !claudeText.includes('120000') && claudeText.includes('--engine lightpanda'));
+    ok(`${platform}: CLAUDE.md preserves user rules & rbp-routing, removes legacy 120000 bullet, adds policy`,
+      claudeText.includes('Keep plain text, no blockquotes.') && !claudeText.includes('120000') && claudeText.includes('--engine lightpanda') && claudeText.includes(existingRbp));
 
     ok(`${platform}: CODEX & GEMINI global rules populated`,
       fs.readFileSync(path.join(H, '.codex/AGENTS.md'), 'utf8').includes('--engine lightpanda') &&

@@ -43,6 +43,10 @@ w('.gemini/antigravity/skills/adapt/SKILL.md', skill('adapt'));
 w('.gemini/antigravity/skills/shadcn/SKILL.md', skill('shadcn'));
 w('.codex/skills/shadcn-ui/SKILL.md', skill('shadcn-ui'));
 w('.codex/skills/magicpath/SKILL.md', skill('magicpath'));
+const existingBrowserPolicy = fs.readFileSync(path.join(ROOT, 'templates/browser-policy.md'), 'utf8');
+w('.claude/CLAUDE.md', `# Global instructions\n\n- Keep plain text.\n\n${existingBrowserPolicy}`);
+w('.codex/AGENTS.md', existingBrowserPolicy);
+w('.gemini/GEMINI.md', existingBrowserPolicy);
 
 function treeHash(dir) {
   const h = crypto.createHash('sha256');
@@ -87,6 +91,15 @@ ok('claude copy -> symlink', fs.lstatSync(path.join(H, '.claude/skills/shadcn'))
 const st = JSON.parse(fs.readFileSync(path.join(H, '.claude/settings.json'), 'utf8')).enabledPlugins;
 ok('plugins: 2 disabled, superpowers kept', st['impeccable@impeccable'] === false && st['frontend-design@claude-plugins-official'] === false && st['superpowers@claude-plugins-official'] === true);
 ok('lock pruned', JSON.stringify(Object.keys(JSON.parse(fs.readFileSync(path.join(H, '.agents/.skill-lock.json'), 'utf8')).skills)) === '["shadcn"]');
+const rbpSkills = ['rbp-new-repo', 'rbp-ui', 'rbp-ci', 'rbp-alerts', 'rbp-agent-surface'];
+ok('5 rbp-* skills installed and linked', rbpSkills.every((n) => fs.existsSync(path.join(H, '.agents/skills', n, 'SKILL.md')) && fs.lstatSync(path.join(H, '.claude/skills', n)).isSymbolicLink()));
+const rbpRule = fs.readFileSync(path.join(ROOT, 'templates/rbp-routing.md'), 'utf8').trim();
+const claudeMdAfter = fs.readFileSync(path.join(H, '.claude/CLAUDE.md'), 'utf8');
+const codexMdAfter = fs.readFileSync(path.join(H, '.codex/AGENTS.md'), 'utf8');
+const geminiMdAfter = fs.readFileSync(path.join(H, '.gemini/GEMINI.md'), 'utf8');
+ok('rbp-routing synced without breaking browser-policy or user rules',
+  claudeMdAfter.includes('Keep plain text.') &&
+  [claudeMdAfter, codexMdAfter, geminiMdAfter].every((t) => t.includes(rbpRule) && t.includes('<!-- BEGIN agent-skill-hubs:browser-policy -->') && t.includes('<!-- END agent-skill-hubs:browser-policy -->')));
 const backupDir = fs.readdirSync(path.join(H, '.agents/.hub-backup'))[0];
 node('lib/sync.mjs', ['rollback', '--backup', backupDir]);
 const after = treeHash(H);

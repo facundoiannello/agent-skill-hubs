@@ -59,6 +59,24 @@
       "date": "2026-12-14",
       "paths": { "tailwind-design-system": "plugins/frontend-mobile-development/skills/tailwind-design-system" },
       "license": "MIT"
+    },
+    "repo-best-practices": {
+      "repo": "facundoiannello/repo-best-practices",
+      "url": "https://github.com/facundoiannello/repo-best-practices.git",
+      "ref": "main",
+      "sha": "866a9e237c6ab9e0c3cf07f86b6f21f6f4c90b48",
+      "date": "2026-12-18",
+      "paths": {
+        "skills": {
+          "rbp-new-repo": "skills/rbp-new-repo",
+          "rbp-ui": "skills/rbp-ui",
+          "rbp-ci": "skills/rbp-ci",
+          "rbp-alerts": "skills/rbp-alerts",
+          "rbp-agent-surface": "skills/rbp-agent-surface"
+        },
+        "standards": "standards"
+      },
+      "license": "MIT"
     }
   }
 }
